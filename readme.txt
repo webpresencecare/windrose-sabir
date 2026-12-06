@@ -5,7 +5,7 @@ Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
 Requires Plugins: multisite-language-switcher
-Stable tag: 0.3.6
+Stable tag: 0.3.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,10 @@ Uninstalling removes the language groups, the module and display settings, each 
 Yes. I write the Windrose plugins and themes with Claude Code, Anthropic's AI coding assistant: I design each feature, test it on real sites and review every release, and every commit written with Claude says so. Independent reviews are welcome on GitHub.
 
 == Changelog ==
+
+= 0.3.7 =
+* Copy: a password-protected post is copied only by people who may edit it (and so know the password). Before, anyone who could read the published post on its site could copy it, and the draft carried its content and password.
+* Copy: an image of the media hub is shared with the network first only when the person may share it in Windrose Anchors (upload files and edit that item on the hub). Before, uploading files was enough, so an Author could share someone else's image; it is now copied as a file instead.
 
 = 0.3.6 =
 * Links tab: posts are named also when they are in the trash (as plain text, not a link) or of a type registered only on their site (before: "no title"); posts and terms are read with one query per site.

@@ -88,7 +88,21 @@ final class Network_Media {
 	}
 
 	/**
-	 * Shares a hub item with the network. The caller checks `upload_files` on the hub.
+	 * Whether the current user may share a hub item with the network: Windrose Anchors' own rule (`upload_files` and
+	 * `edit_post` on that item, on the hub, Anchors 0.6.4 and later), so an Author cannot share someone else's media
+	 * through Copy. An older Anchors has no such rule: nothing is shared then, the image is copied as a file.
+	 *
+	 * @param int $hub_id   Attachment ID on the hub.
+	 * @param int $hub_site Hub site ID.
+	 * @return bool
+	 */
+	public static function can_share( int $hub_id, int $hub_site ): bool {
+		// @phpstan-ignore function.alreadyNarrowedType (the stub has the newest Anchors; a site may run 0.6.3 or older.)
+		return method_exists( Hub::class, 'can_share' ) && Hub::can_share( $hub_id, $hub_site );
+	}
+
+	/**
+	 * Shares a hub item with the network. The caller checks can_share().
 	 *
 	 * @param int $hub_id   Attachment ID on the hub.
 	 * @param int $hub_site Hub site ID.

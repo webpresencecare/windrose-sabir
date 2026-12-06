@@ -7,7 +7,7 @@
  * Steps, from the source site:
  *
  * 1. check(): the Copy module is on; both sites are in the same language group; the post type may be copied from the
- *    source site (its Windrose Sabir settings); the person may read the post here and create posts of that type
+ *    source site (its Windrose Sabir settings); the person may read the post here (edit it, when it has a password) and create posts of that type
  *    **on the target site**; the post has no translation there yet.
  * 2. A draft on the target site (title only), by the person who copies.
  * 3. Media (images, featured image): network items, sharing or file copies, as the person chose (Media).
@@ -86,6 +86,11 @@ final class Copier {
 		}
 		if ( ! current_user_can( 'read_post', $post->ID ) ) {
 			return new WP_Error( 'windrose_sabir_copy_read', __( 'You may not read this post.', 'windrose-sabir' ), array( 'status' => 403 ) );
+		}
+		// `read_post` on a published post never asks for its password, and the copy carries both the content and the
+		// password: a protected post only for people who may edit it (and so know the password).
+		if ( '' !== $post->post_password && ! current_user_can( 'edit_post', $post->ID ) ) {
+			return new WP_Error( 'windrose_sabir_copy_protected', __( 'This post is protected by a password. Only people who may edit it can copy it.', 'windrose-sabir' ), array( 'status' => 403 ) );
 		}
 		$type = get_post_type_object( $post->post_type );
 		if ( null === $type || ! Job::on_site( $target, static fn(): bool => current_user_can( $type->cap->create_posts ) ) ) {

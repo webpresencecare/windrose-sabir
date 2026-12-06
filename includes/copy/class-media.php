@@ -235,7 +235,7 @@ final class Media {
 			$plan['reason'] = '';
 			return '';
 		}
-		if ( Job::on_site( $hub, static fn(): bool => current_user_can( 'upload_files' ) ) ) {
+		if ( Network_Media::can_share( $hub_id, $hub ) ) {
 			$plan['how']    = 'share';
 			$plan['reason'] = '';
 			return '';
@@ -406,8 +406,9 @@ final class Media {
 	 */
 	private function apply_one( array $plan ): array {
 		if ( 'share' === $plan['how'] ) {
-			$hub_id = $plan['owner_id'];
-			$shared = Job::on_site( $plan['hub_site'], static fn() => current_user_can( 'upload_files' ) ? Network_Media::share( $hub_id, (int) get_current_blog_id() ) : new WP_Error( 'windrose_sabir_copy_share', __( 'You may not share media on the media hub.', 'windrose-sabir' ) ) );
+			$hub_id   = $plan['owner_id'];
+			$hub_site = $plan['hub_site'];
+			$shared   = Network_Media::can_share( $hub_id, $hub_site ) ? Network_Media::share( $hub_id, $hub_site ) : new WP_Error( 'windrose_sabir_copy_share', __( 'You may not share this media item on the media hub.', 'windrose-sabir' ) );
 			if ( $shared instanceof WP_Error ) {
 				$plan['message'] = $shared->get_error_message();
 				return $this->apply_copy( $plan, 'network-failed' );

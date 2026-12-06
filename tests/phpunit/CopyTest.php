@@ -297,6 +297,53 @@ class CopyTest extends Sabir_TestCase {
 		restore_current_blog();
 	}
 
+	public function test_a_protected_post_is_copied_only_by_people_who_may_edit_it(): void {
+		$author    = $this->user_with(
+			array(
+				self::$main => 'author',
+				self::$fr   => 'contributor',
+			)
+		);
+		$protected = self::factory()->post->create(
+			array(
+				'post_title'    => 'Members only',
+				'post_content'  => '<!-- wp:paragraph --><p>Secret plan</p><!-- /wp:paragraph -->',
+				'post_status'   => 'publish',
+				'post_password' => 'harbour',
+				'post_author'   => $author,
+			)
+		);
+		$open      = self::factory()->post->create(
+			array(
+				'post_title'  => 'For everyone',
+				'post_status' => 'publish',
+			)
+		);
+
+		// A subscriber of the source site may read a published post (no password asked), and may create drafts on the
+		// French site: the open post is copied, the protected one is not.
+		$this->user_with(
+			array(
+				self::$main => 'subscriber',
+				self::$fr   => 'contributor',
+			)
+		);
+		$this->assertTrue( current_user_can( 'read_post', $protected ) );
+		$result = Copier::copy( $protected, self::$fr );
+		$this->assertWPError( $result );
+		$this->assertSame( 'windrose_sabir_copy_protected', $result->get_error_code() );
+		$this->assertSame( 403, $result->get_error_data()['status'] );
+		$this->assertIsArray( Copier::copy( $open, self::$fr ) );
+
+		// Its author may edit it, and so knows the password: the draft keeps it.
+		wp_set_current_user( $author );
+		$result = Copier::copy( $protected, self::$fr );
+		$this->assertIsArray( $result, is_wp_error( $result ) ? $result->get_error_message() : '' );
+		$draft = get_blog_post( self::$fr, $result['post'] );
+		$this->assertSame( 'harbour', $draft->post_password );
+		$this->assertStringContainsString( 'Secret plan', $draft->post_content );
+	}
+
 	public function test_terms_without_translation_follow_the_target_setting(): void {
 		$this->super_admin();
 		list( $post ) = $this->article();

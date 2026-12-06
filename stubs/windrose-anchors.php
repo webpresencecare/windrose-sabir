@@ -1,7 +1,7 @@
 <?php
 /**
  * The Windrose Anchors methods Windrose Sabir's Copy calls (Copy\Network_Media), for PHPStan: Anchors is optional and
- * not installed where the checks run on GitHub. Signatures from Windrose Anchors 0.5.0.
+ * not installed where the checks run on GitHub. Signatures from Windrose Anchors 0.5.0, and can_share() from 0.6.4.
  *
  * @package Windrose\Sabir
  */
@@ -15,6 +15,7 @@ final class Settings {
 }
 
 final class Hub {
+	public static function can_share( int $hub_id, int $site = 0 ): bool {}
 	public static function is_shared( int $hub_id, int $site = 0 ): bool {}
 	public static function is_listable( int $hub_id, int $site = 0 ): bool {}
 	/**

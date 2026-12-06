@@ -132,6 +132,33 @@ class CopyAnchorsTest extends Sabir_TestCase {
 		$this->assertFalse( Hub::is_shared( $image ), 'Sharing stays an explicit right.' );
 	}
 
+	public function test_an_author_shares_only_their_own_images(): void {
+		$this->super_admin();
+		$others = $this->image();
+		$post   = $this->post_with( $others );
+		// An Author on the hub may upload files, but edit only their own media.
+		$this->user_with(
+			array(
+				self::$main => 'author',
+				self::$fr   => 'editor',
+			)
+		);
+		$this->assertSame( 0, Copier::targets( get_post( $post ) )[0]['media']['share'], 'The editor does not offer to share it.' );
+
+		$result = Copier::copy( $post, self::$fr );
+
+		$this->draft( $result );
+		$this->assertSame( 'copy', $result['images'][0]['how'] );
+		$this->assertSame( 'cannot-share', $result['images'][0]['reason'] );
+		$this->assertFalse( Hub::is_shared( $others ), 'Someone else\'s image stays unshared.' );
+
+		$own    = $this->image();
+		$result = Copier::copy( $this->post_with( $own ), self::$fr );
+		$this->draft( $result );
+		$this->assertSame( 'share', $result['images'][0]['how'] );
+		$this->assertTrue( Hub::is_shared( $own ) );
+	}
+
 	public function test_images_of_a_draft_become_network_items_for_its_readers(): void {
 		$this->super_admin();
 		// A draft prepared in several languages: its new image is attached to it, not shared yet.
