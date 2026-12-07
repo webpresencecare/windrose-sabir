@@ -68,6 +68,63 @@ class ContentTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'wp-image-90', $new );
 	}
 
+	public function test_a_greater_than_sign_in_an_attribute_before_the_class(): void {
+		$classic = '<p><img alt="5 > 3" class="alignleft wp-image-13" src="https://example.org/wp-content/uploads/2026/10/z.jpg" /></p>';
+		$new     = Content::rewrite( $classic, array( 13 => 31 ), array( 13 => array( 'z.jpg' => 'https://example.org/fr/z.jpg' ) ) );
+		$tags    = new WP_HTML_Tag_Processor( $new );
+		$this->assertTrue( $tags->next_tag( 'IMG' ) );
+		$this->assertSame( '5 > 3', $tags->get_attribute( 'alt' ) );
+		$this->assertSame( 'alignleft wp-image-31', $tags->get_attribute( 'class' ) );
+		$this->assertSame( 'https://example.org/fr/z.jpg', $tags->get_attribute( 'src' ) );
+		$this->assertSame( array( 13 ), Content::attachment_ids( $classic ) );
+	}
+
+	public function test_single_quoted_attributes_are_moved(): void {
+		$content = "<!-- wp:gallery {\"ids\":[8]} --><figure class='wp-block-gallery'><!-- wp:image {\"id\":8} --><figure class='wp-block-image'><img src='" . self::SRC . "' data-id='8' class='wp-image-8'/></figure><!-- /wp:image --></figure><!-- /wp:gallery -->";
+		$new     = Content::rewrite( $content, array( 8 => 80 ), array() );
+		$tags    = new WP_HTML_Tag_Processor( $new );
+		$this->assertTrue( $tags->next_tag( 'IMG' ) );
+		$this->assertSame( '80', $tags->get_attribute( 'data-id' ) );
+		$this->assertSame( 'wp-image-80', $tags->get_attribute( 'class' ) );
+
+		$removed = new WP_HTML_Tag_Processor( Content::rewrite( $content, array( 8 => 0 ), array() ) );
+		$this->assertTrue( $removed->next_tag( 'IMG' ) );
+		$this->assertNull( $removed->get_attribute( 'data-id' ) );
+		$this->assertNull( $removed->get_attribute( 'class' ), 'A class list left empty goes.' );
+		$this->assertSame( self::SRC, $removed->get_attribute( 'src' ) );
+	}
+
+	public function test_wp_image_in_text_stays(): void {
+		$content = '<!-- wp:image {"id":5} --><figure class="wp-block-image"><img src="' . self::SRC . '" class="wp-image-5"/><figcaption>Its class is wp-image-5.</figcaption></figure><!-- /wp:image -->'
+			. '<!-- wp:paragraph --><p>Core writes wp-image-99 on pictures.</p><!-- /wp:paragraph -->';
+		$this->assertSame( array( 5 ), Content::attachment_ids( $content ) );
+		$new = Content::rewrite( $content, array( 5 => 42 ), array() );
+		$this->assertStringContainsString( 'class="wp-image-42"', $new );
+		$this->assertStringContainsString( 'Its class is wp-image-5.', $new );
+		$this->assertStringContainsString( 'Core writes wp-image-99 on pictures.', $new );
+
+		$classic = '<p>The class wp-image-13 marks <img class="wp-image-13" src="https://example.org/z.jpg" /></p>';
+		$this->assertSame( '<p>The class wp-image-13 marks <img class="wp-image-31" src="https://example.org/z.jpg" /></p>', Content::rewrite( $classic, array( 13 => 31 ), array() ) );
+	}
+
+	public function test_other_classes_are_kept(): void {
+		$content = '<!-- wp:media-text {"mediaId":10} --><div class="wp-block-media-text"><figure><img src="m.jpg" class="size-full wp-image-10 is-style-rounded"/></figure></div><!-- /wp:media-text -->';
+		$this->assertEqualsCanonicalizing( array( 'size-full', 'wp-image-100', 'is-style-rounded' ), $this->classes( Content::rewrite( $content, array( 10 => 100 ), array() ) ), 'The block editor compares classes as a set.' );
+		$this->assertEqualsCanonicalizing( array( 'size-full', 'is-style-rounded' ), $this->classes( Content::rewrite( $content, array( 10 => 0 ), array() ) ) );
+	}
+
+	/**
+	 * The first picture's classes.
+	 *
+	 * @param string $html HTML.
+	 * @return list<string>
+	 */
+	private function classes( string $html ): array {
+		$tags = new WP_HTML_Tag_Processor( $html );
+		$this->assertTrue( $tags->next_tag( 'IMG' ) );
+		return iterator_to_array( $tags->class_list(), false );
+	}
+
 	public function test_content_without_change_is_returned_as_it_was(): void {
 		$content = "<!-- wp:paragraph -->\n<p>Unusual   spacing &amp; \u{00e9}</p>\n<!-- /wp:paragraph -->";
 		$this->assertSame( $content, Content::rewrite( $content, array(), array() ) );

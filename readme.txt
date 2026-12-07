@@ -5,7 +5,7 @@ Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
 Requires Plugins: multisite-language-switcher
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,10 @@ Uninstalling removes the language groups, the module and display settings, each 
 Yes. I write the Windrose plugins and themes with Claude Code, Anthropic's AI coding assistant: I design each feature, test it on real sites and review every release, and every commit written with Claude says so. Independent reviews are welcome on GitHub.
 
 == Changelog ==
+
+= 0.5.0 =
+* Copy: media references in the content (`wp-image-<ID>` classes, `data-id`, file addresses of copied images) are now read and moved with WordPress's HTML API instead of regular expressions. Fixes pictures whose reference was missed when an attribute before the class held a `>` (an alt text such as "5 > 3") or when `data-id` was written with single quotes; "wp-image-<ID>" written in the text of a post is no longer changed or counted as an image. A class attribute left empty is taken away.
+* Copy: file addresses are moved in the attributes of the image's tags (`src`, `srcset`, `href`, `style`...) and in block attributes, no longer in the text of a post.
 
 = 0.4.0 =
 * Language item: follows a network setting (Network Admin, Windrose Sabir, Modules, "Language item"): Windrose Sabir's own settings (language names, codes, codes and names, or labels; the current language shown or not; languages without a translation hidden or linked to their home page; a separator; the group's order or the current language first), or each site's Multisite Language Switcher settings (its description as the label, or codes; "Show the current blog"; "Show only links with a translation"; the text of its item wrappers as the separator). The default gives the same result as before.

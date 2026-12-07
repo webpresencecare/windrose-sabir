@@ -12,6 +12,10 @@
  * | core/video, core/audio, core/file | `id`                                                 |
  * | Classic content       | `<img>` tags with class `wp-image-<ID>`                           |
  *
+ * HTML is read and changed with the HTML API (`Tags`): only class lists and attributes count, never text, and every
+ * way of writing an attribute (quotes, spaces, a `>` inside a value) is understood. Addresses are moved in attribute
+ * values and block attributes, which are plain strings.
+ *
  * A reference mapped to 0 is removed (the block keeps the file's address, without a media item). File addresses change
  * only for images copied as files: inside the block (or `<img>` tag) that references them, an address whose file
  * name is one of the source files becomes the matching file of the copy. Content without any change is returned as it
@@ -90,11 +94,9 @@ final class Content {
 				}
 			}
 		}
-		$html = is_string( $block['innerHTML'] ?? null ) ? $block['innerHTML'] : '';
-		if ( preg_match_all( '/\bwp-image-(\d+)\b/', $html, $matches ) ) {
-			foreach ( $matches[1] as $id ) {
-				$ids[] = (int) $id;
-			}
+		$tags = new Tags( is_string( $block['innerHTML'] ?? null ) ? $block['innerHTML'] : '' );
+		while ( $tags->next_tag() ) {
+			array_push( $ids, ...$tags->media_ids() );
 		}
 		return $ids;
 	}
@@ -149,10 +151,9 @@ final class Content {
 		$name = is_string( $block['blockName'] ?? null ) ? $block['blockName'] : '';
 		if ( '' === $name ) {
 			// Classic content: each <img> tag on its own.
+			// serialize_blocks() writes innerContent only.
 			$html                  = is_string( $block['innerHTML'] ?? null ) ? $block['innerHTML'] : '';
-			$new                   = self::rewrite_classic( $html, $map, $files );
-			$block['innerHTML']    = $new;
-			$block['innerContent'] = array( $new );
+			$block['innerContent'] = array( self::rewrite_classic( $html, $map, $files ) );
 			return $block;
 		}
 
@@ -190,10 +191,8 @@ final class Content {
 		}
 		$block['attrs'] = $attrs;
 
-		$fix = static fn( string $html ): string => self::replace_urls( self::replace_ids( $html, $map ), $file_map );
-		if ( is_string( $block['innerHTML'] ?? null ) ) {
-			$block['innerHTML'] = $fix( $block['innerHTML'] );
-		}
+		$fix = static fn( string $html ): string => self::rewrite_html( $html, $map, $file_map );
+		// serialize_blocks() writes innerContent only: innerHTML stays as it was.
 		if ( is_array( $block['innerContent'] ?? null ) ) {
 			foreach ( $block['innerContent'] as $index => $chunk ) {
 				if ( is_string( $chunk ) ) {
@@ -208,41 +207,26 @@ final class Content {
 	}
 
 	/**
-	 * Moves `wp-image-<ID>` classes and `data-id` attributes.
+	 * Moves `wp-image-<ID>` classes, `data-id` attributes and file addresses in a block's HTML, tag by tag.
 	 *
-	 * @param string          $html HTML.
-	 * @param array<int, int> $map  ID map.
+	 * @param string                $html     HTML.
+	 * @param array<int, int>       $map      ID map.
+	 * @param array<string, string> $file_map Source file name => target URL.
 	 * @return string
 	 */
-	private static function replace_ids( string $html, array $map ): string {
-		$html = (string) preg_replace_callback(
-			'/(\s?)\bwp-image-(\d+)\b/',
-			static function ( array $found ) use ( $map ): string {
-				$source = (int) $found[2];
-				if ( ! isset( $map[ $source ] ) ) {
-					return $found[0];
-				}
-				return $map[ $source ] > 0 ? $found[1] . 'wp-image-' . $map[ $source ] : '';
-			},
-			$html
-		);
-		return (string) preg_replace_callback(
-			'/\sdata-id="(\d+)"/',
-			static function ( array $found ) use ( $map ): string {
-				$source = (int) $found[1];
-				if ( ! isset( $map[ $source ] ) ) {
-					return $found[0];
-				}
-				return $map[ $source ] > 0 ? ' data-id="' . $map[ $source ] . '"' : '';
-			},
-			$html
-		);
+	private static function rewrite_html( string $html, array $map, array $file_map ): string {
+		$tags = new Tags( $html );
+		while ( $tags->next_tag() ) {
+			$tags->move_ids( $map );
+			$tags->move_urls( $file_map );
+		}
+		return $tags->get_updated_html();
 	}
 
 	/**
-	 * Replaces addresses whose file name is in the map.
+	 * Replaces addresses whose file name is in the map, in a plain string (an attribute value, a block attribute).
 	 *
-	 * @param string                $html     HTML or an attribute value.
+	 * @param string                $html     Plain string.
 	 * @param array<string, string> $file_map Source file name => target URL.
 	 * @return string
 	 */
@@ -288,15 +272,15 @@ final class Content {
 	 * @return string
 	 */
 	private static function rewrite_classic( string $html, array $map, array $files ): string {
-		return (string) preg_replace_callback(
-			'/<img\b[^>]*>/i',
-			static function ( array $found ) use ( $map, $files ): string {
-				if ( ! preg_match( '/\bwp-image-(\d+)\b/', $found[0], $id ) ) {
-					return $found[0];
-				}
-				return self::replace_urls( self::replace_ids( $found[0], $map ), $files[ (int) $id[1] ] ?? array() );
-			},
-			$html
-		);
+		$tags = new Tags( $html );
+		while ( $tags->next_tag( array( 'tag_name' => 'IMG' ) ) ) {
+			$ids = $tags->media_ids();
+			if ( array() === $ids ) {
+				continue;
+			}
+			$tags->move_ids( $map );
+			$tags->move_urls( $files[ $ids[0] ] ?? array() );
+		}
+		return $tags->get_updated_html();
 	}
 }
