@@ -24,6 +24,17 @@ function wpAt( path, ...args ) {
 	} ).trim();
 }
 
+/**
+ * Stops the test when a throwaway site's address does not lead to that site: WP-CLI falls back to the main site
+ * for an unknown address, and the test would then write to the main site's options.
+ */
+function assertSite( path, id ) {
+	const found = Number( wpAt( path, 'eval', 'echo get_current_blog_id();' ) );
+	if ( found !== id ) {
+		throw new Error( `${ path } leads to site ${ found }, not to the test site ${ id }: nothing written.` );
+	}
+}
+
 function tryWp( path, ...args ) {
 	try {
 		return wpAt( path, ...args );
@@ -45,6 +56,8 @@ test.beforeAll( () => {
 	);
 	state.en = Number( wpAt( '/', 'site', 'create', '--slug=sabir-e2e-en', '--title=Sabir e2e English', '--porcelain' ) );
 	state.fr = Number( wpAt( '/', 'site', 'create', '--slug=sabir-e2e-fr', '--title=Sabir e2e Français', '--porcelain' ) );
+	assertSite( EN, state.en );
+	assertSite( FR, state.fr );
 	wpAt( FR, 'option', 'update', 'WPLANG', 'fr_FR' );
 	wpAt( EN, 'option', 'update', 'msls', JSON.stringify( { description: 'English', output_current_blog: '1' } ), '--format=json' );
 	wpAt( FR, 'option', 'update', 'msls', JSON.stringify( { description: 'Français', output_current_blog: '1' } ), '--format=json' );
@@ -243,6 +256,66 @@ test( 'done when: the language item is correct in the French header', async ( { 
 	expect( hreflang ).toContain( 'fr' );
 } );
 
+test( 'the language item follows the network setting, and its dropdown form', async ( { page } ) => {
+	assertSite( FR, state.fr );
+	const frUrl = wpAt( FR, 'eval', `echo get_permalink( ${ state.draft } );` );
+	const option = tryWp( '/', 'site', 'option', 'get', 'windrose_sabir_language_item', '--format=json' );
+	const msls = wpAt( FR, 'option', 'get', 'msls', '--format=json' );
+	const menu = wpAt( FR, 'post', 'list', '--post_type=wp_navigation', '--field=ID', '--posts_per_page=1' );
+	const content = wpAt( FR, 'post', 'get', menu, '--field=post_content' );
+	const items = page.locator( 'header li.windrose-language-item__item:visible' );
+	try {
+		// Windrose Sabir's settings: codes, the current language first, a separator.
+		wpAt( '/', 'site', 'option', 'update', 'windrose_sabir_language_item', JSON.stringify( { display: 'code', separator: '|', order: 'current_first' } ), '--format=json' );
+		await page.goto( frUrl );
+		await expect( items ).toHaveCount( 2 );
+		await expect( items.nth( 0 ).locator( '[aria-current="true"]' ) ).toHaveAttribute( 'lang', 'fr' );
+		await expect( items.nth( 0 ).locator( '[translate="no"]' ) ).toHaveText( 'FR' );
+		await expect( items.nth( 1 ).locator( '.windrose-language-item__separator' ) ).toHaveText( '|' );
+		await expect( items.nth( 1 ).locator( 'a' ) ).toHaveAttribute( 'hreflang', 'en' );
+
+		// Each site's MSLS settings: the French site does not show the current blog.
+		wpAt( '/', 'site', 'option', 'update', 'windrose_sabir_language_item', JSON.stringify( { follows: 'msls' } ), '--format=json' );
+		wpAt( FR, 'option', 'update', 'msls', JSON.stringify( { description: 'Français', output_current_blog: '' } ), '--format=json' );
+		await page.goto( frUrl );
+		await expect( items ).toHaveCount( 1 );
+		await expect( items.locator( 'a' ) ).toHaveText( 'English' );
+
+		// The dropdown: the current language opens the others, by keyboard too.
+		wpAt( '/', 'site', 'option', 'update', 'windrose_sabir_language_item', JSON.stringify( { display: 'code' } ), '--format=json' );
+		wpAt( FR, 'post', 'update', menu, `--post_content=${ content.replace( '<!-- wp:windrose/language-item /-->', '<!-- wp:windrose/language-item {"layout":"dropdown"} /-->' ) }` );
+		await page.goto( frUrl );
+		const details = page.locator( 'header details.windrose-language-item__details:visible' ).first();
+		const summary = details.locator( 'summary' );
+		await expect( summary ).toHaveAttribute( 'aria-label', 'Language: FR (Français)' );
+		const english = details.locator( 'a[hreflang="en"]' );
+		await expect( english ).toBeHidden();
+		await summary.focus();
+		await page.keyboard.press( 'Enter' );
+		await expect( english ).toBeVisible();
+		await expectAccessible( page, 'header' );
+		await english.click();
+		await expect( page ).toHaveURL( wpAt( EN, 'eval', `echo get_permalink( ${ state.post } );` ) );
+
+		// In the mobile menu too: Ipsum's overlay holds a Navigation whose submenus are always open, so is the dropdown.
+		await page.setViewportSize( { width: 390, height: 844 } );
+		await page.goto( frUrl );
+		await page.locator( 'header button.wp-block-navigation__responsive-container-open:visible' ).first().click();
+		const overlay = page.locator( '.wp-block-navigation__responsive-container.is-menu-open details.windrose-language-item__details:visible' ).first();
+		await expect( overlay.locator( 'a[hreflang="en"]' ) ).toBeVisible();
+		await overlay.locator( 'summary' ).click();
+		await expect( overlay.locator( 'a[hreflang="en"]' ) ).toBeHidden();
+		await expectAccessible( page, '.wp-block-navigation__responsive-container.is-menu-open' );
+	} finally {
+		tryWp( '/', 'site', 'option', 'delete', 'windrose_sabir_language_item' );
+		if ( null !== option ) {
+			wpAt( '/', 'site', 'option', 'update', 'windrose_sabir_language_item', option, '--format=json' );
+		}
+		wpAt( FR, 'option', 'update', 'msls', msls, '--format=json' );
+		wpAt( FR, 'post', 'update', menu, `--post_content=${ content }` );
+	}
+} );
+
 test( 'the language item block in the editor and Site Health on the French site', async ( { page } ) => {
 	await page.goto( `${ FR }wp-admin/site-health.php` );
 	// Good results are in the "Passed tests" list (the French admin translates the button, not our text).
@@ -268,6 +341,10 @@ test( 'the language item block in the editor and Site Health on the French site'
 	await expect( canvas.locator( '.windrose-language-item-editor' ) ).toContainText( 'Français' );
 	await page.getByRole( 'combobox', { name: /^(Show|Afficher)$/ } ).selectOption( 'code' );
 	await expect( canvas.locator( '.windrose-language-item-editor' ) ).toContainText( 'EN' );
+	// Unset settings name what the network setting gives here; the dropdown previews the current language.
+	await expect( page.getByRole( 'combobox', { name: 'Current language' } ).locator( 'option' ).first() ).toHaveText( /\(.+\)/ );
+	await page.getByRole( 'combobox', { name: 'Form' } ).selectOption( 'dropdown' );
+	await expect( canvas.locator( '.windrose-language-item-editor .windrose-language-item__toggle' ) ).toContainText( 'FR' );
 	await expectAccessible( page, '.block-editor-block-inspector' );
 	tryWp( FR, 'post', 'delete', String( id ), '--force' );
 } );

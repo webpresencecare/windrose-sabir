@@ -10,7 +10,7 @@
  * | /groups/<id>    | POST, PUT | Changes a group's name, sites and main site                              |
  * | /groups/<id>    | DELETE | Deletes a group (its sites are then in no group)                             |
  * | /groups/preview | POST   | What saving `sites` for group `id` would do to translation links, read only       |
- * | /settings       | GET, POST | Module switches (`modules`) and the language display (`display`)           |
+ * | /settings       | GET, POST | Module switches (`modules`), the language display (`display`) and the language item (`language_item`) |
  * | /links          | GET    | Translation links that no longer fit their group, with names, dry run          |
  * | /links/remove   | POST   | Removes the listed links (`items`: site, kind, id, locale), each checked again  |
  * | /logbook        | GET    | What the logbook export holds (counts) and the download addresses              |
@@ -128,14 +128,38 @@ final class Rest {
 					'callback'            => array( __CLASS__, 'save_settings' ),
 					'permission_callback' => array( __CLASS__, 'can_manage' ),
 					'args'                => array(
-						'modules' => array(
+						'modules'       => array(
 							'type'                 => 'object',
 							'properties'           => array_fill_keys( Modules::MODULES, array( 'type' => 'boolean' ) ),
 							'additionalProperties' => false,
 						),
-						'display' => array(
+						'display'       => array(
 							'type' => 'string',
 							'enum' => Modules::DISPLAYS,
+						),
+						'language_item' => array(
+							'type'                 => 'object',
+							'properties'           => array(
+								'follows'      => array(
+									'type' => 'string',
+									'enum' => Language_Item::FOLLOWS,
+								),
+								'display'      => array(
+									'type' => 'string',
+									'enum' => Language_Item::DISPLAYS,
+								),
+								'show_current' => array( 'type' => 'boolean' ),
+								'hide_missing' => array( 'type' => 'boolean' ),
+								'separator'    => array(
+									'type'      => 'string',
+									'maxLength' => Language_Item::SEPARATOR_MAX,
+								),
+								'order'        => array(
+									'type' => 'string',
+									'enum' => Language_Item::ORDERS,
+								),
+							),
+							'additionalProperties' => false,
 						),
 					),
 				),
@@ -372,8 +396,9 @@ final class Rest {
 	public static function get_settings(): WP_REST_Response {
 		return new WP_REST_Response(
 			array(
-				'modules' => Modules::all(),
-				'display' => Modules::display(),
+				'modules'       => Modules::all(),
+				'display'       => Modules::display(),
+				'language_item' => Language_Item::network(),
 			)
 		);
 	}
@@ -392,6 +417,10 @@ final class Rest {
 		$display = $request->get_param( 'display' );
 		if ( is_string( $display ) ) {
 			Modules::save_display( $display );
+		}
+		$item = $request->get_param( 'language_item' );
+		if ( is_array( $item ) ) {
+			Language_Item::save_network( $item );
 		}
 		return self::get_settings();
 	}

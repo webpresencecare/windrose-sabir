@@ -2,7 +2,7 @@
 /**
  * Uninstall Windrose Sabir: removes the language groups (network option `windrose_sabir_groups`, and the site meta
  * `windrose_sabir_group` on every site of every network), the module switches and language display
- * (`windrose_sabir_modules`, `windrose_sabir_display`), each site's settings (`windrose_sabir_site`), the marks on
+ * (`windrose_sabir_modules`, `windrose_sabir_display`, `windrose_sabir_language_item`), each site's settings (`windrose_sabir_site`), the marks on
  * file copies made by Copy (`_windrose_sabir_source`, used only to reuse a copy) and the cached update check.
  * Multisite Language Switcher then links the sites of its reference user again.
  *
@@ -22,6 +22,7 @@ foreach ( is_array( $windrose_sabir_networks ) ? $windrose_sabir_networks : arra
 	delete_network_option( (int) $windrose_sabir_network, 'windrose_sabir_groups' );
 	delete_network_option( (int) $windrose_sabir_network, 'windrose_sabir_modules' );
 	delete_network_option( (int) $windrose_sabir_network, 'windrose_sabir_display' );
+	delete_network_option( (int) $windrose_sabir_network, 'windrose_sabir_language_item' );
 }
 $windrose_sabir_sites = get_sites(
 	array(

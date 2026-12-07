@@ -4,25 +4,27 @@
 	"name": "windrose/language-item",
 	"title": "Language item",
 	"category": "theme",
-	"description": "Links to this page in the other languages of the site's language group (Multisite Language Switcher). Works inside a Navigation block.",
+	"description": "Links to this page in the other languages of the site's language group (Multisite Language Switcher). Works inside a Navigation block, as a list or a dropdown.",
 	"keywords": [ "language", "switcher", "translation", "multilingual" ],
 	"textdomain": "windrose-sabir",
 	"attributes": {
 		"display": {
 			"type": "string",
-			"enum": [ "name", "code", "label" ],
-			"default": "name"
+			"enum": [ "name", "code", "label", "code_name" ]
 		},
 		"showCurrent": {
-			"type": "boolean",
-			"default": true
+			"type": "boolean"
 		},
 		"hideMissing": {
-			"type": "boolean",
-			"default": false
+			"type": "boolean"
+		},
+		"layout": {
+			"type": "string",
+			"enum": [ "list", "dropdown" ],
+			"default": "list"
 		}
 	},
-	"usesContext": [ "maxNestingLevel", "showSubmenuIcon" ],
+	"usesContext": [ "maxNestingLevel", "showSubmenuIcon", "submenuVisibility" ],
 	"supports": {
 		"html": false,
 		"reusable": false

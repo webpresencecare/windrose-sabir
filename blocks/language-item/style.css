@@ -20,3 +20,70 @@ ul.windrose-language-item {
 	margin-right: 0;
 	padding: 0;
 }
+
+.windrose-language-item__separator {
+	margin-inline-end: 0.5em;
+}
+
+/* Dropdown: a native <details> element, opened by click or keyboard, no script. */
+.windrose-language-item__toggle {
+	align-items: center;
+	cursor: pointer;
+	display: flex;
+	gap: 0.25em;
+	list-style: none;
+}
+
+.windrose-language-item__toggle::-webkit-details-marker {
+	display: none;
+}
+
+.windrose-language-item__details[open] > .windrose-language-item__toggle .windrose-language-item__icon svg {
+	transform: rotate(180deg);
+}
+
+/* Inside a Navigation block: core's submenu look, shown while the details element is open. */
+.wp-block-navigation .windrose-language-item__details[open] > .wp-block-navigation__submenu-container {
+	height: auto;
+	min-width: 200px;
+	opacity: 1;
+	overflow: visible;
+	visibility: visible;
+	width: auto;
+}
+
+/* Elsewhere: a small panel below the toggle. */
+.windrose-language-item--dropdown {
+	position: relative;
+}
+
+.windrose-language-item--dropdown .windrose-language-item__icon {
+	display: inline-block;
+	height: 0.6em;
+	line-height: 0;
+	width: 0.6em;
+}
+
+.windrose-language-item--dropdown .windrose-language-item__icon svg {
+	height: inherit;
+	stroke: currentcolor;
+	width: inherit;
+}
+
+.windrose-language-item--dropdown .windrose-language-item__submenu {
+	background-color: var(--wp--preset--color--base, #fff);
+	border: 1px solid currentcolor;
+	inset-inline-start: 0;
+	list-style: none;
+	margin: 0;
+	min-width: 12em;
+	padding: 0.5em 0;
+	position: absolute;
+	top: 100%;
+	z-index: 2;
+}
+
+.windrose-language-item--dropdown .windrose-language-item__submenu a {
+	display: block;
+	padding: 0.25em 1em;
+}

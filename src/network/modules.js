@@ -1,6 +1,6 @@
 /**
- * Windrose Sabir network admin, Modules: one switch per module, and the language display of Multisite Language
- * Switcher's own switcher.
+ * Windrose Sabir network admin, Modules: one switch per module, the language display of Multisite Language
+ * Switcher's own switcher, and what the Language item block follows.
  */
 import { useEffect, useState } from '@wordpress/element';
 import {
@@ -9,13 +9,16 @@ import {
 	CardBody,
 	CardHeader,
 	RadioControl,
+	SelectControl,
 	Spinner,
+	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 
 import { useNotice } from './notice';
+import { displays } from '../language-item/displays';
 
 const data = window.windroseSabirNetwork || {};
 const ROOT = data.root || '/windrose-sabir/v1';
@@ -57,6 +60,13 @@ export default function ModulesScreen() {
 			.then( setSettings )
 			.catch( ( error ) => notify( 'error', error.message ) );
 	}, [ notify ] );
+
+	const item = settings?.language_item || {};
+	const setItem = ( change ) =>
+		setSettings( {
+			...settings,
+			language_item: { ...item, ...change },
+		} );
 
 	const save = async () => {
 		setBusy( true );
@@ -133,7 +143,7 @@ export default function ModulesScreen() {
 							'windrose-sabir'
 						) }
 						help={ __(
-							'Applies to the switcher, widget and shortcode of Multisite Language Switcher, and to the language shown after site names in the toolbar, on every site, once the network has a language group, and with the Site Editor module on. Flags stand for countries, not languages: names are clearer for visitors. The Language item block has its own setting.',
+							'Applies to the switcher, widget and shortcode of Multisite Language Switcher, and to the language shown after site names in the toolbar, on every site, once the network has a language group, and with the Site Editor module on. Flags stand for countries, not languages: names are clearer for visitors. The Language item block has its own setting below.',
 							'windrose-sabir'
 						) }
 						selected={ settings.display }
@@ -164,6 +174,130 @@ export default function ModulesScreen() {
 							setSettings( { ...settings, display } )
 						}
 					/>
+				</CardBody>
+			</Card>
+			<Card className="windrose-sabir__card">
+				<CardHeader>
+					<h2 className="windrose-sabir__card-title">
+						{ __( 'Language item', 'windrose-sabir' ) }
+					</h2>
+				</CardHeader>
+				<CardBody>
+					<RadioControl
+						label={ __(
+							'The Language item block follows',
+							'windrose-sabir'
+						) }
+						help={ __(
+							'What every Language item block shows unless the block itself sets it (block settings, "Network setting").',
+							'windrose-sabir'
+						) }
+						selected={ item.follows }
+						options={ [
+							{
+								label: __(
+									'Windrose Sabir settings (below, the same on every site)',
+									'windrose-sabir'
+								),
+								value: 'sabir',
+							},
+							{
+								label: __(
+									'Multisite Language Switcher settings of each site',
+									'windrose-sabir'
+								),
+								value: 'msls',
+							},
+						] }
+						onChange={ ( follows ) => setItem( { follows } ) }
+					/>
+					{ 'msls' === item.follows ? (
+						<p>
+							{ __(
+								'Each site’s Multisite Language Switcher settings apply: its description of each site as the label (or codes, when the language display above shows codes or the site shows flags only), “Show the current blog”, “Show only links with a translation”, and the text in “Text/HTML before or after each item” as the separator. Flags and the list’s own HTML are left out: they have no place in a menu.',
+								'windrose-sabir'
+							) }
+						</p>
+					) : (
+						<>
+							<SelectControl
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+								label={ __( 'Show', 'windrose-sabir' ) }
+								value={ item.display }
+								options={ displays() }
+								onChange={ ( display ) =>
+									setItem( { display } )
+								}
+							/>
+							<ToggleControl
+								__nextHasNoMarginBottom
+								label={ __(
+									'Show the current language',
+									'windrose-sabir'
+								) }
+								checked={ !! item.show_current }
+								onChange={ ( checked ) =>
+									setItem( { show_current: checked } )
+								}
+							/>
+							<ToggleControl
+								__nextHasNoMarginBottom
+								label={ __(
+									'Hide languages without a translation of the page',
+									'windrose-sabir'
+								) }
+								help={ __(
+									'Otherwise those languages link to their site’s home page.',
+									'windrose-sabir'
+								) }
+								checked={ !! item.hide_missing }
+								onChange={ ( checked ) =>
+									setItem( { hide_missing: checked } )
+								}
+							/>
+							<TextControl
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+								label={ __(
+									'Separator between languages',
+									'windrose-sabir'
+								) }
+								help={ __(
+									'A short text shown between the languages of a list, such as | or /. Leave empty for none.',
+									'windrose-sabir'
+								) }
+								maxLength={ 8 }
+								value={ item.separator || '' }
+								onChange={ ( separator ) =>
+									setItem( { separator } )
+								}
+							/>
+							<SelectControl
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+								label={ __( 'Order', 'windrose-sabir' ) }
+								value={ item.order }
+								options={ [
+									{
+										label: __(
+											'The language group’s order, the same on every site',
+											'windrose-sabir'
+										),
+										value: 'fixed',
+									},
+									{
+										label: __(
+											'The current language first',
+											'windrose-sabir'
+										),
+										value: 'current_first',
+									},
+								] }
+								onChange={ ( order ) => setItem( { order } ) }
+							/>
+						</>
+					) }
 				</CardBody>
 			</Card>
 			<Button

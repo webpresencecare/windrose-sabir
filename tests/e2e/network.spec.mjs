@@ -1,6 +1,6 @@
 /**
  * Network Admin, Windrose Sabir: Translation links (dry run, then removal), Logbook (export) and Modules
- * (switches, language display).
+ * (switches, language display, language item).
  *
  * Runs on two throwaway sites ("/sabir-e2e-net-a/", "/sabir-e2e-net-b/") in a language group of their own; only the
  * links the test planted are removed (the test network's own links are left alone). Modules and the language display
@@ -13,7 +13,7 @@ import { expectAccessible, HOST } from './helpers.mjs';
 const BASE = `https://${ HOST }`;
 const A = '/sabir-e2e-net-a/';
 const B = '/sabir-e2e-net-b/';
-const OPTIONS = [ 'windrose_sabir_groups', 'windrose_sabir_modules', 'windrose_sabir_display' ];
+const OPTIONS = [ 'windrose_sabir_groups', 'windrose_sabir_modules', 'windrose_sabir_display', 'windrose_sabir_language_item' ];
 
 function wpAt( path, ...args ) {
 	return execFileSync( 'wp', [ ...args, '--path=/var/www/html/web', `--url=${ BASE }${ path }` ], {
@@ -150,4 +150,37 @@ test( 'Modules: switches and the language display', async ( { page, request } ) 
 	const siteName = page.locator( '#wp-admin-bar-site-name > .ab-item' );
 	await expect( siteName.locator( '.windrose-sabir-toolbar-language' ) ).toHaveText( '(EN)' );
 	await expect( page.locator( '#wpadminbar .flag-icon' ) ).toHaveCount( 0 );
+} );
+
+test( 'Modules: what the Language item block follows', async ( { page } ) => {
+	await page.goto( '/wp-admin/network/admin.php?page=windrose-sabir-modules' );
+	await expect( page.getByRole( 'heading', { name: 'Language item', level: 2 } ) ).toBeVisible();
+	await expect( page.getByRole( 'radio', { name: /^Windrose Sabir settings/ } ) ).toBeChecked();
+
+	await page.getByRole( 'combobox', { name: 'Show', exact: true } ).selectOption( 'code_name' );
+	await page.getByRole( 'checkbox', { name: 'Show the current language' } ).uncheck();
+	await page.getByRole( 'textbox', { name: 'Separator between languages' } ).fill( '|' );
+	await page.getByRole( 'combobox', { name: 'Order', exact: true } ).selectOption( 'current_first' );
+	await expectAccessible( page, '.windrose-sabir' );
+	await page.getByRole( 'button', { name: 'Save' } ).click();
+	await expect( page.locator( '.windrose-sabir__notice' ) ).toContainText( 'Settings saved.' );
+	expect( JSON.parse( wpAt( '/', 'site', 'option', 'get', 'windrose_sabir_language_item', '--format=json' ) ) ).toEqual( {
+		follows: 'sabir',
+		display: 'code_name',
+		show_current: false,
+		hide_missing: false,
+		separator: '|',
+		order: 'current_first',
+	} );
+
+	// Following MSLS: the Windrose Sabir fields give way to an explanation.
+	await page.getByRole( 'radio', { name: /^Multisite Language Switcher settings of each site/ } ).check();
+	await expect( page.getByRole( 'textbox', { name: 'Separator between languages' } ) ).toHaveCount( 0 );
+	await expect( page.getByText( /Each site’s Multisite Language Switcher settings apply/ ) ).toBeVisible();
+	await page.getByRole( 'button', { name: 'Save' } ).click();
+	await expect( page.locator( '.windrose-sabir__notice' ) ).toContainText( 'Settings saved.' );
+	expect( JSON.parse( wpAt( '/', 'site', 'option', 'get', 'windrose_sabir_language_item', '--format=json' ) ).follows ).toBe( 'msls' );
+	await page.reload();
+	await expect( page.getByRole( 'radio', { name: /^Multisite Language Switcher settings of each site/ } ) ).toBeChecked();
+	await expectAccessible( page, '.windrose-sabir' );
 } );

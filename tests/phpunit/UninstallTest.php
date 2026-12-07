@@ -17,6 +17,7 @@ class UninstallTest extends Sabir_TestCase {
 		update_site_meta( self::$fr, 'other_plugin_meta', 'kept' );
 		\Windrose\Sabir\Modules::save( array( 'copy' => false ) );
 		\Windrose\Sabir\Modules::save_display( 'codes' );
+		\Windrose\Sabir\Language_Item::save_network( array( 'display' => 'code' ) );
 		update_blog_option( self::$fr, 'windrose_sabir_site', array( 'terms' => 'skip' ) );
 		update_blog_option( self::$fr, 'msls_5', array( 'en_US' => 3 ) );
 		switch_to_blog( self::$fr );
@@ -36,6 +37,7 @@ class UninstallTest extends Sabir_TestCase {
 		$this->assertSame( array( 'en_US' => 3 ), get_blog_option( self::$fr, 'msls_5' ), 'Translation links stay (they are MSLS\'s).' );
 		$this->assertFalse( get_site_option( 'windrose_sabir_modules' ) );
 		$this->assertFalse( get_site_option( 'windrose_sabir_display' ) );
+		$this->assertFalse( get_site_option( 'windrose_sabir_language_item' ) );
 		$this->assertFalse( get_blog_option( self::$fr, 'windrose_sabir_site' ) );
 		switch_to_blog( self::$fr );
 		$this->assertInstanceOf( WP_Post::class, get_post( $copy ), 'Copied media stay.' );

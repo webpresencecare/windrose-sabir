@@ -5,6 +5,7 @@
  * @package Windrose\Sabir
  */
 
+use Windrose\Sabir\Language_Item;
 use Windrose\Sabir\Modules;
 use Windrose\Sabir\Msls_Settings;
 use Windrose\Sabir\Site_Settings;
@@ -139,6 +140,62 @@ class SettingsTest extends Sabir_TestCase {
 		$this->assertSame( 'codes', Modules::display() );
 		$this->assertSame( 400, $this->request( 'POST', '/settings', array( 'display' => 'emoji' ) )->get_status() );
 		$this->assertSame( 400, $this->request( 'POST', '/settings', array( 'modules' => array( 'unknown' => true ) ) )->get_status() );
+	}
+
+	public function test_settings_route_saves_the_language_item_setting(): void {
+		$this->super_admin();
+		$data = $this->request( 'GET', '/settings' )->get_data();
+		$this->assertSame(
+			array(
+				'follows'      => 'sabir',
+				'display'      => 'name',
+				'show_current' => true,
+				'hide_missing' => false,
+				'separator'    => '',
+				'order'        => 'fixed',
+			),
+			$data['language_item'],
+			'Unset: the result of earlier versions.'
+		);
+
+		$response = $this->request(
+			'POST',
+			'/settings',
+			array(
+				'language_item' => array(
+					'display'   => 'code_name',
+					'separator' => '|',
+					'order'     => 'current_first',
+				),
+			)
+		);
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertSame( 'code_name', $response->get_data()['language_item']['display'] );
+		$this->assertTrue( Language_Item::network()['show_current'], 'Keys not sent are kept.' );
+		$this->assertSame( '|', Language_Item::network()['separator'] );
+
+		$this->assertSame( 400, $this->request( 'POST', '/settings', array( 'language_item' => array( 'follows' => 'theme' ) ) )->get_status() );
+		$this->assertSame( 400, $this->request( 'POST', '/settings', array( 'language_item' => array( 'separator' => '123456789' ) ) )->get_status() );
+		$this->assertSame( 400, $this->request( 'POST', '/settings', array( 'language_item' => array( 'colour' => 'red' ) ) )->get_status() );
+	}
+
+	public function test_the_language_item_setting_is_cleaned(): void {
+		$saved = Language_Item::save_network(
+			array(
+				'follows'   => 'elsewhere',
+				'display'   => 'flag',
+				'separator' => " <b>|</b>\n ",
+				'order'     => 'random',
+			)
+		);
+		$this->assertSame( 'sabir', $saved['follows'] );
+		$this->assertSame( 'name', $saved['display'] );
+		$this->assertSame( '|', $saved['separator'], 'Plain text only, trimmed.' );
+		$this->assertSame( 'fixed', $saved['order'] );
+		$this->assertSame( 8, mb_strlen( Language_Item::save_network( array( 'separator' => 'éééééééééééé' ) )['separator'] ) );
+		$this->assertSame( '<', Language_Item::save_network( array( 'separator' => '<' ) )['separator'], 'Stored as typed, escaped on output.' );
+		update_site_option( Language_Item::OPTION, 'broken' );
+		$this->assertSame( 'sabir', Language_Item::network()['follows'] );
 	}
 
 	public function test_the_links_tab_names_posts_also_in_the_trash(): void {

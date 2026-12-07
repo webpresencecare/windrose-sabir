@@ -5,7 +5,7 @@ Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
 Requires Plugins: multisite-language-switcher
-Stable tag: 0.3.7
+Stable tag: 0.4.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,7 @@ Each site's settings page of Multisite Language Switcher says which group the si
 
 **Copy**: in the block editor, the Languages panel copies a post to the other sites of its group as drafts, linked as translations, so an editor there translates and publishes it. Title, blocks, excerpt, captions and credits, the featured image, categories and tags (their translations, or new terms to translate) and the page template come along. Images: with Windrose Anchors, you choose network items of the target site's media hub (images not shared yet are shared first when you may; with Anchors 0.5.0 also images of drafts not published yet) or copies of the files; without Anchors the files are copied into the other site's media library. Rights are checked on the other site, and the copied content follows that site's rules. Also a bulk action in the post lists.
 
-**Language item**: a block for the Navigation block (or anywhere) linking to the current page in the group's other languages, with each language's name in its own language (or its code), and the lang and hreflang attributes; the current language is plain text, not a link. A network setting shows Multisite Language Switcher's own switcher with names or codes instead of flags.
+**Language item**: a block for the Navigation block (or anywhere) linking to the current page in the group's other languages, as a list or a dropdown, with each language's name in its own language (or its code, or both), and the lang and hreflang attributes; the current language is plain text, not a link. It follows Windrose Sabir's network settings or each site's Multisite Language Switcher settings; each block can override them. A network setting shows Multisite Language Switcher's own switcher with names or codes instead of flags.
 
 **Translation links**: Network Admin, Windrose Sabir, Translation links lists the links that no longer fit their group (after a site changed group, or a post was deleted), and removes them after a confirmation. Site Health warns about them on each site.
 
@@ -59,6 +59,12 @@ Uninstalling removes the language groups, the module and display settings, each 
 Yes. I write the Windrose plugins and themes with Claude Code, Anthropic's AI coding assistant: I design each feature, test it on real sites and review every release, and every commit written with Claude says so. Independent reviews are welcome on GitHub.
 
 == Changelog ==
+
+= 0.4.0 =
+* Language item: follows a network setting (Network Admin, Windrose Sabir, Modules, "Language item"): Windrose Sabir's own settings (language names, codes, codes and names, or labels; the current language shown or not; languages without a translation hidden or linked to their home page; a separator; the group's order or the current language first), or each site's Multisite Language Switcher settings (its description as the label, or codes; "Show the current blog"; "Show only links with a translation"; the text of its item wrappers as the separator). The default gives the same result as before.
+* Language item: each block setting left on "Network setting" follows it; a value chosen on the block overrides it. Blocks saved with a choice keep it.
+* Language item: a dropdown form: the current language opens the other languages, with the browser's own disclosure element (no script, keyboard accessible); inside a Navigation block it looks like the Navigation's submenus, in the header and in the mobile menu.
+* Language item: "Labels from Multisite Language Switcher" shows the language name when a site has no description, instead of its locale.
 
 = 0.3.7 =
 * Copy: a password-protected post is copied only by people who may edit it (and so know the password). Before, anyone who could read the published post on its site could copy it, and the draft carried its content and password.
