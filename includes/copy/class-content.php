@@ -10,14 +10,14 @@
  * | core/cover            | `id`, class `wp-image-<ID>`                                       |
  * | core/media-text       | `mediaId`, class `wp-image-<ID>`                                   |
  * | core/video, core/audio, core/file | `id`                                                 |
- * | Classic content       | `<img>` tags with class `wp-image-<ID>`                           |
+ * | Classic content       | IMG tags with class `wp-image-<ID>`                                |
  *
  * HTML is read and changed with the HTML API (`Tags`): only class lists and attributes count, never text, and every
  * way of writing an attribute (quotes, spaces, a `>` inside a value) is understood. Addresses are moved in attribute
  * values and block attributes, which are plain strings.
  *
  * A reference mapped to 0 is removed (the block keeps the file's address, without a media item). File addresses change
- * only for images copied as files: inside the block (or `<img>` tag) that references them, an address whose file
+ * only for images copied as files: inside the block (or IMG tag) that references them, an address whose file
  * name is one of the source files becomes the matching file of the copy. Content without any change is returned as it
  * was (no parse and serialize round trip).
  *
@@ -150,7 +150,7 @@ final class Content {
 	private static function rewrite_block( array $block, array $map, array $files ): array {
 		$name = is_string( $block['blockName'] ?? null ) ? $block['blockName'] : '';
 		if ( '' === $name ) {
-			// Classic content: each <img> tag on its own.
+			// Classic content: each IMG tag on its own.
 			// serialize_blocks() writes innerContent only.
 			$html                  = is_string( $block['innerHTML'] ?? null ) ? $block['innerHTML'] : '';
 			$block['innerContent'] = array( self::rewrite_classic( $html, $map, $files ) );
@@ -264,7 +264,7 @@ final class Content {
 	}
 
 	/**
-	 * Moves references in classic content, one `<img>` tag at a time.
+	 * Moves references in classic content, one IMG tag at a time.
 	 *
 	 * @param string                            $html  HTML.
 	 * @param array<int, int>                   $map   ID map.
