@@ -8,7 +8,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { test, expect } from '@playwright/test';
-import { expectAccessible, HOST, WP_CLI_PATH, siteUploads } from './helpers.mjs';
+import { expectAccessible, HOST, WP_CLI_PATH, siteUploads, either } from './helpers.mjs';
 
 const BASE = `https://${ HOST }`;
 const A = '/sabir-e2e-net-a/';
@@ -81,7 +81,7 @@ test( 'Translation links: the dry run lists what no longer fits, removal is conf
 	await expect( page.getByRole( 'heading', { name: 'Translation links', level: 1 } ) ).toBeVisible();
 	const rows = page.getByRole( 'row' ).filter( { hasText: 'Stray link source' } );
 	await expect( rows ).toHaveCount( 2 );
-	await expect( rows.filter( { hasText: 'No site of the group uses this language' } ) ).toHaveCount( 1 );
+	await expect( rows.filter( { hasText: either( 'No site of the group uses this language' ) } ) ).toHaveCount( 1 );
 	await expect( rows.filter( { hasText: 'It does not link back' } ) ).toHaveCount( 1 );
 	await expect( page.getByRole( 'row' ).filter( { hasText: 'Fitting source' } ) ).toHaveCount( 0 );
 	await expectAccessible( page, '.windrose-sabir' );
@@ -96,7 +96,7 @@ test( 'Translation links: the dry run lists what no longer fits, removal is conf
 	const dialog = page.getByRole( 'dialog' );
 	await expect( dialog ).toContainText( 'Remove 2 translation links?' );
 	await expectAccessible( page, '[role="dialog"]' );
-	await dialog.getByRole( 'button', { name: 'Remove', exact: true } ).click();
+	await dialog.getByRole( 'button', { name: either( 'Remove', true ), exact: true } ).click();
 	await expect( page.locator( '.windrose-sabir__notice' ) ).toContainText( '2 translation links removed.' );
 	await expect( page.getByRole( 'row' ).filter( { hasText: 'Stray link source' } ) ).toHaveCount( 0 );
 	expect( tryWp( A, 'option', 'get', `msls_${ state.post }`, '--format=json' ) ).toBeNull();
@@ -106,7 +106,7 @@ test( 'Translation links: the dry run lists what no longer fits, removal is conf
 test( 'Logbook: counts and the downloads', async ( { page } ) => {
 	await page.goto( '/wp-admin/network/admin.php?page=windrose-sabir-logbook' );
 	await expect( page.getByRole( 'heading', { name: 'Logbook', level: 1 } ) ).toBeVisible();
-	const json = page.getByRole( 'link', { name: 'Download the logbook (JSON)' } );
+	const json = page.getByRole( 'link', { name: either( 'Download the logbook (JSON)' ) } );
 	await expect( json ).toBeVisible();
 	await expectAccessible( page, '.windrose-sabir' );
 
@@ -116,7 +116,7 @@ test( 'Logbook: counts and the downloads', async ( { page } ) => {
 	const pair = logbook.sets.find( ( set ) => set.members.some( ( member ) => member.site === state.a && member.id === state.stray ) );
 	expect( pair.members.map( ( member ) => member.title ) ).toEqual( [ 'Fitting source', 'Traduction' ] );
 
-	const csv = await page.request.get( await page.getByRole( 'link', { name: 'Download the address table (CSV)' } ).getAttribute( 'href' ) );
+	const csv = await page.request.get( await page.getByRole( 'link', { name: either( 'Download the address table (CSV)' ) } ).getAttribute( 'href' ) );
 	expect( csv.headers()[ 'content-type' ] ).toContain( 'text/csv' );
 	expect( await csv.text() ).toContain( '"set","kind"' );
 
@@ -128,19 +128,19 @@ test( 'Logbook: counts and the downloads', async ( { page } ) => {
 test( 'Modules: switches and the language display', async ( { page, request } ) => {
 	await page.goto( '/wp-admin/network/admin.php?page=windrose-sabir-modules' );
 	await expect( page.getByRole( 'heading', { name: 'Modules', level: 1 } ) ).toBeVisible();
-	await expect( page.getByRole( 'checkbox', { name: 'Copy' } ) ).toBeChecked();
+	await expect( page.getByRole( 'checkbox', { name: either( 'Copy' ) } ) ).toBeChecked();
 	await expectAccessible( page, '.windrose-sabir' );
 
-	await page.getByRole( 'radio', { name: 'Language codes (no flags)' } ).check();
-	await page.getByRole( 'checkbox', { name: 'Logbook' } ).uncheck();
-	await page.getByRole( 'button', { name: 'Save' } ).click();
-	await expect( page.locator( '.windrose-sabir__notice' ) ).toContainText( 'Settings saved.' );
+	await page.getByRole( 'radio', { name: either( 'Language codes (no flags)' ) } ).check();
+	await page.getByRole( 'checkbox', { name: either( 'Logbook' ) } ).uncheck();
+	await page.getByRole( 'button', { name: either( 'Save' ) } ).click();
+	await expect( page.locator( '.windrose-sabir__notice' ) ).toContainText( either( 'Settings saved.' ) );
 	expect( JSON.parse( wpAt( '/', 'site', 'option', 'get', 'windrose_sabir_display', '--format=json' ) ) ).toBe( 'codes' );
 	expect( JSON.parse( wpAt( '/', 'site', 'option', 'get', 'windrose_sabir_modules', '--format=json' ) ).logbook ).toBe( false );
 
 	// The Logbook screen is gone from the menu; MSLS's own switcher shows codes, no flag.
 	await page.reload();
-	await expect( page.locator( '#adminmenu' ).getByRole( 'link', { name: 'Logbook' } ) ).toHaveCount( 0 );
+	await expect( page.locator( '#adminmenu' ).getByRole( 'link', { name: either( 'Logbook' ) } ) ).toHaveCount( 0 );
 	const page_id = wpAt( A, 'post', 'create', '--post_type=page', '--post_status=publish', '--post_title=Switcher', '--post_content=<!-- wp:html --><div class="sabir-e2e-switcher">[sc_msls]</div><!-- /wp:html -->', '--porcelain' );
 	const html = await ( await request.get( `${ BASE }${ A }?page_id=${ page_id }` ) ).text();
 	const box = html.match( /<div class="sabir-e2e-switcher">([\s\S]*?)<\/div>/ )?.[ 1 ] ?? '';
@@ -159,13 +159,13 @@ test( 'Modules: what the Language item block follows', async ( { page } ) => {
 	await expect( page.getByRole( 'heading', { name: 'Language item', level: 2 } ) ).toBeVisible();
 	await expect( page.getByRole( 'radio', { name: /^Windrose Sabir settings/ } ) ).toBeChecked();
 
-	await page.getByRole( 'combobox', { name: 'Show', exact: true } ).selectOption( 'code_name' );
-	await page.getByRole( 'checkbox', { name: 'Show the current language' } ).uncheck();
-	await page.getByRole( 'textbox', { name: 'Separator between languages' } ).fill( '|' );
-	await page.getByRole( 'combobox', { name: 'Order', exact: true } ).selectOption( 'current_first' );
+	await page.getByRole( 'combobox', { name: either( 'Show', true ), exact: true } ).selectOption( 'code_name' );
+	await page.getByRole( 'checkbox', { name: either( 'Show the current language' ) } ).uncheck();
+	await page.getByRole( 'textbox', { name: either( 'Separator between languages' ) } ).fill( '|' );
+	await page.getByRole( 'combobox', { name: either( 'Order', true ), exact: true } ).selectOption( 'current_first' );
 	await expectAccessible( page, '.windrose-sabir' );
-	await page.getByRole( 'button', { name: 'Save' } ).click();
-	await expect( page.locator( '.windrose-sabir__notice' ) ).toContainText( 'Settings saved.' );
+	await page.getByRole( 'button', { name: either( 'Save' ) } ).click();
+	await expect( page.locator( '.windrose-sabir__notice' ) ).toContainText( either( 'Settings saved.' ) );
 	expect( JSON.parse( wpAt( '/', 'site', 'option', 'get', 'windrose_sabir_language_item', '--format=json' ) ) ).toEqual( {
 		follows: 'sabir',
 		display: 'code_name',
@@ -177,10 +177,10 @@ test( 'Modules: what the Language item block follows', async ( { page } ) => {
 
 	// Following MSLS: the Windrose Sabir fields give way to an explanation.
 	await page.getByRole( 'radio', { name: /^Multisite Language Switcher settings of each site/ } ).check();
-	await expect( page.getByRole( 'textbox', { name: 'Separator between languages' } ) ).toHaveCount( 0 );
+	await expect( page.getByRole( 'textbox', { name: either( 'Separator between languages' ) } ) ).toHaveCount( 0 );
 	await expect( page.getByText( /Each site’s Multisite Language Switcher settings apply/ ) ).toBeVisible();
-	await page.getByRole( 'button', { name: 'Save' } ).click();
-	await expect( page.locator( '.windrose-sabir__notice' ) ).toContainText( 'Settings saved.' );
+	await page.getByRole( 'button', { name: either( 'Save' ) } ).click();
+	await expect( page.locator( '.windrose-sabir__notice' ) ).toContainText( either( 'Settings saved.' ) );
 	expect( JSON.parse( wpAt( '/', 'site', 'option', 'get', 'windrose_sabir_language_item', '--format=json' ) ).follows ).toBe( 'msls' );
 	await page.reload();
 	await expect( page.getByRole( 'radio', { name: /^Multisite Language Switcher settings of each site/ } ) ).toBeChecked();

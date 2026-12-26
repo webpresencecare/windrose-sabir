@@ -653,4 +653,34 @@ class CopyTest extends Sabir_TestCase {
 		$this->assertSame( (string) Bulk::MAX, $second['windrose_sabir_existing'] );
 		$this->assertSame( '0', $second['windrose_sabir_more'] );
 	}
+
+	public function test_bulk_error_line_is_its_own_entry_for_translators(): void {
+		$this->super_admin();
+		$post = self::factory()->post->create( array( 'post_title' => 'Gone' ) );
+		wp_delete_post( $post, true );
+
+		// "%1$s: %2$s" has several meanings in the plugin: each is asked with its context, never as one shared entry.
+		$asked = array();
+		$watch = static function ( $translation, $text, $context ) use ( &$asked ) {
+			if ( '%1$s: %2$s' === $text ) {
+				$asked[] = $context;
+			}
+			return $translation;
+		};
+		add_filter( 'gettext_with_context_windrose-sabir', $watch, 10, 3 );
+		$plain = static function ( $translation, $text ) {
+			if ( '%1$s: %2$s' === $text ) {
+				throw new LogicException( 'Asked without a context.' );
+			}
+			return $translation;
+		};
+		add_filter( 'gettext_windrose-sabir', $plain, 10, 2 );
+		parse_str( (string) wp_parse_url( (string) Bulk::handle( 'https://example.org/wp-admin/edit.php', Bulk::PREFIX . self::$fr, array( $post ) ), PHP_URL_QUERY ), $args );
+		remove_filter( 'gettext_with_context_windrose-sabir', $watch, 10 );
+		remove_filter( 'gettext_windrose-sabir', $plain, 10 );
+
+		$this->assertSame( '1', $args['windrose_sabir_failed'] );
+		$this->assertSame( array( 'post title and error message' ), $asked );
+		$this->assertSame( array( '(no title): This post does not exist.' ), get_transient( 'windrose_sabir_bulk_' . get_current_user_id() ) );
+	}
 }

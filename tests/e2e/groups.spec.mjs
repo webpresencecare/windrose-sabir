@@ -9,7 +9,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { test, expect } from '@playwright/test';
-import { expectAccessible, HOST, WP_CLI_PATH } from './helpers.mjs';
+import { expectAccessible, HOST, WP_CLI_PATH, either } from './helpers.mjs';
 
 const BASE = `https://${ HOST }`;
 const GROUP = 'Sabir e2e group';
@@ -43,8 +43,8 @@ async function switcher( request, url ) {
 
 /** Saves the group dialog, confirming the translation link notice when one appears. */
 async function saveGroup( page, dialog ) {
-	await dialog.getByRole( 'button', { name: 'Save' } ).click();
-	const anyway = dialog.getByRole( 'button', { name: 'Save anyway' } );
+	await dialog.getByRole( 'button', { name: either( 'Save' ) } ).click();
+	const anyway = dialog.getByRole( 'button', { name: either( 'Save anyway' ) } );
 	await expect( anyway.or( page.locator( '.windrose-sabir__notice' ) ) ).toBeVisible();
 	if ( await anyway.isVisible() ) {
 		await anyway.click();
@@ -118,28 +118,28 @@ test( 'create a language group in Network Admin', async ( { page } ) => {
 	await page.goto( '/wp-admin/network/admin.php?page=windrose-sabir' );
 	await expect( page.getByRole( 'heading', { name: 'Language groups', level: 1 } ) ).toBeVisible();
 	await expect( page.getByText( 'No language group yet.' ) ).toBeVisible();
-	await expect( page.getByRole( 'heading', { name: 'Sites in no language group' } ) ).toBeVisible();
+	await expect( page.getByRole( 'heading', { name: either( 'Sites in no language group' ) } ) ).toBeVisible();
 	await expectAccessible( page, '.windrose-sabir' );
 
-	await page.getByRole( 'button', { name: 'Add language group' } ).click();
-	const dialog = page.getByRole( 'dialog', { name: 'Add language group' } );
+	await page.getByRole( 'button', { name: either( 'Add language group' ) } ).click();
+	const dialog = page.getByRole( 'dialog', { name: either( 'Add language group' ) } );
 	await expect( dialog ).toBeVisible();
 	await expectAccessible( page, '.windrose-sabir-modal' );
 
 	// Nothing saved without a name, nor with two sites in the same language.
-	await dialog.getByRole( 'button', { name: 'Save' } ).click();
-	await expect( dialog.getByText( 'Give the language group a name.' ) ).toBeVisible();
-	await dialog.getByLabel( 'Name' ).fill( GROUP );
+	await dialog.getByRole( 'button', { name: either( 'Save' ) } ).click();
+	await expect( dialog.getByText( either( 'Give the language group a name.' ) ) ).toBeVisible();
+	await dialog.getByLabel( either( 'Name' ) ).fill( GROUP );
 	await dialog.getByRole( 'checkbox', { name: /^\u2068Windrose\u2069:/ } ).check();
 	await dialog.getByRole( 'checkbox', { name: /^\u2068Social\u2069:/ } ).check();
-	await dialog.getByRole( 'button', { name: 'Save' } ).click();
+	await dialog.getByRole( 'button', { name: either( 'Save' ) } ).click();
 	await expect( dialog.getByText( /both use the language en_US/ ) ).toBeVisible();
 
 	await dialog.getByRole( 'checkbox', { name: /^\u2068Social\u2069:/ } ).uncheck();
 	await dialog.getByRole( 'checkbox', { name: /: \u2068Français/ } ).first().check();
 	await dialog.getByRole( 'checkbox', { name: /: \u2068العربية/ } ).check();
-	await dialog.getByLabel( 'Main site' ).selectOption( state.ids.en );
-	await dialog.getByRole( 'button', { name: 'Save' } ).click();
+	await dialog.getByLabel( either( 'Main site' ) ).selectOption( state.ids.en );
+	await dialog.getByRole( 'button', { name: either( 'Save' ) } ).click();
 
 	// The French page's translation link (made above) will point to the English site of the group.
 	const links = dialog.locator( '.windrose-sabir__links' );
@@ -147,7 +147,7 @@ test( 'create a language group in Network Admin', async ( { page } ) => {
 	await expect( links ).toContainText( /has \d+ translation links? to English \(United States\)/ );
 	await expect( links ).toContainText( 'will point to that site' );
 	await expectAccessible( page, '.windrose-sabir-modal' );
-	await dialog.getByRole( 'button', { name: 'Save anyway' } ).click();
+	await dialog.getByRole( 'button', { name: either( 'Save anyway' ) } ).click();
 
 	await expect( dialog ).toBeHidden();
 	await expect( page.locator( '.windrose-sabir__notice', { hasText: `Language group “${ GROUP }” added.` } ) ).toBeVisible();
@@ -157,7 +157,7 @@ test( 'create a language group in Network Admin', async ( { page } ) => {
 	await expect( page.locator( '.windrose-sabir__card' ).last().getByRole( 'link', { name: /^\u2068Social\u2069:/ } ) ).toBeVisible();
 	await expectAccessible( page, '.windrose-sabir' );
 
-	await expect( row ).toContainText( '(main site)' );
+	await expect( row ).toContainText( either( '(main site)' ) );
 	expect( JSON.parse( wpAt( '/', 'site', 'option', 'get', 'windrose_sabir_groups', '--format=json' ) ) ).toEqual( [ { id: 1, label: GROUP, main: Number( state.ids.en ) } ] );
 } );
 
@@ -192,12 +192,12 @@ test( 'Site Health and MSLS settings say what the group means', async ( { page }
 	await expect( page.getByRole( 'button', { name: /This site is in no language group/ } ) ).toBeVisible( { timeout: 30000 } );
 
 	await page.goto( '/social/wp-admin/options-general.php?page=MslsAdmin' );
-	await expect( page.locator( '.notice-info', { hasText: 'This site is in no language group' } ) ).toBeVisible();
+	await expect( page.locator( '.notice-info', { hasText: either( 'This site is in no language group' ) } ) ).toBeVisible();
 
 	// Arabic site (RTL admin): the section names the group and the other sites.
 	await page.goto( '/ar/wp-admin/options-general.php?page=MslsAdmin' );
 	await expect( page.locator( 'html' ) ).toHaveAttribute( 'dir', 'rtl' );
-	const section = page.getByRole( 'heading', { name: 'Language group (Windrose Sabir)' } );
+	const section = page.getByRole( 'heading', { name: either( 'Language group (Windrose Sabir)' ) } );
 	await expect( section ).toBeVisible();
 	await expect( page.getByText( `This site is in the language group “${ GROUP }”` ) ).toBeVisible();
 	await expectAccessible( page, '#wpbody-content' );
@@ -206,18 +206,18 @@ test( 'Site Health and MSLS settings say what the group means', async ( { page }
 test( 'edit and delete the group', async ( { page, request } ) => {
 	await page.goto( '/wp-admin/network/admin.php?page=windrose-sabir' );
 	const row = page.getByRole( 'row', { name: new RegExp( GROUP ) } );
-	await row.getByRole( 'button', { name: 'Edit' } ).click();
-	const dialog = page.getByRole( 'dialog', { name: 'Edit language group' } );
+	await row.getByRole( 'button', { name: either( 'Edit' ) } ).click();
+	const dialog = page.getByRole( 'dialog', { name: either( 'Edit language group' ) } );
 	await dialog.getByRole( 'checkbox', { name: /: \u2068العربية/ } ).uncheck();
 	await saveGroup( page, dialog );
 	await expect( page.locator( '.windrose-sabir__notice', { hasText: `Language group “${ GROUP }” saved.` } ) ).toBeVisible();
 	await expect( row.getByRole( 'link' ) ).toHaveCount( 2 );
 
 	await row.getByRole( 'button', { name: 'Actions' } ).click();
-	await page.getByRole( 'menuitem', { name: 'Delete' } ).click();
-	const confirm = page.getByRole( 'dialog', { name: 'Delete language group' } );
+	await page.getByRole( 'menuitem', { name: either( 'Delete' ) } ).click();
+	const confirm = page.getByRole( 'dialog', { name: either( 'Delete language group' ) } );
 	await expectAccessible( page, '[role="dialog"]' );
-	await confirm.getByRole( 'button', { name: 'Delete' } ).click();
+	await confirm.getByRole( 'button', { name: either( 'Delete' ) } ).click();
 	await expect( page.locator( '.windrose-sabir__notice', { hasText: `Language group “${ GROUP }” deleted.` } ) ).toBeVisible();
 	await expect( page.getByText( 'No language group yet.' ) ).toBeVisible();
 

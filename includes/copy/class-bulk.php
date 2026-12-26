@@ -108,10 +108,14 @@ final class Bulk {
 				++$counts['existing'];
 			} else {
 				++$counts['failed'];
+				// Core's "(no title)" for a post without a title, or one that is gone.
+				if ( ! function_exists( '_draft_or_post_title' ) ) {
+					require_once ABSPATH . 'wp-admin/includes/template.php';
+				}
 				$errors[] = sprintf(
 					/* translators: 1: post title, 2: error message. */
-					__( '%1$s: %2$s', 'windrose-sabir' ),
-					get_the_title( $post_id ),
+					_x( '%1$s: %2$s', 'post title and error message', 'windrose-sabir' ),
+					_draft_or_post_title( $post_id ),
 					$result->get_error_message()
 				);
 			}

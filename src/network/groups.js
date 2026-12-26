@@ -22,7 +22,7 @@ import {
 	TextControl,
 } from '@wordpress/components';
 import { DataViews, filterSortAndPaginate } from '@wordpress/dataviews/wp';
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { __, _n, _x, sprintf } from '@wordpress/i18n';
 import { speak } from '@wordpress/a11y';
 import apiFetch from '@wordpress/api-fetch';
 
@@ -55,7 +55,7 @@ function siteLabel( site ) {
 	// Each part isolated (U+2068 … U+2069), so a right-to-left name does not reorder its neighbour.
 	return sprintf(
 		/* translators: 1: site name, 2: language name (Français (France)). */
-		__( '%1$s: %2$s', 'windrose-sabir' ),
+		_x( '%1$s: %2$s', 'site name and language name', 'windrose-sabir' ),
 		`\u2068${ site.name || site.address }\u2069`,
 		`\u2068${ site.language }\u2069`
 	);
@@ -161,13 +161,13 @@ function GroupModal( { group, groups, sites, onClose, onSaved } ) {
 			if ( site && byLocale[ site.locale ] ) {
 				fail(
 					sprintf(
-						/* translators: 1: site name, 2: other site name, 3: locale code (fr_FR). */
+						/* translators: 1: a site (its name and address, or its address alone), 2: the other site (the same way), 3: locale code (fr_FR). */
 						__(
 							'%1$s and %2$s both use the language %3$s. A language group holds one site per language.',
 							'windrose-sabir'
 						),
-						byLocale[ site.locale ].name,
-						site.name,
+						byLocale[ site.locale ].address,
+						site.address,
 						site.locale
 					)
 				);

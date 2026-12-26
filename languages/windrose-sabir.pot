@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T09:52:44+01:00\n"
-"Project-Id-Version: Windrose Sabir - Languages 0.5.5\n"
+"POT-Creation-Date: 2026-12-26T14:02:15+01:00\n"
+"Project-Id-Version: Windrose Sabir - Languages 0.5.6\n"
 "Report-Msgid-Bugs-To: https://github.com/webpresencecare/windrose-sabir/issues\n"
 "X-Domain: windrose-sabir\n"
 "X-Generator: WP-CLI 3.1.0-alpha-909b036\n"
@@ -204,8 +204,7 @@ msgstr ""
 msgid "%1$s is already in the language group “%2$s”. A site can be in one language group only."
 msgstr ""
 
-#. translators: 1: site name and address, 2: other site name and address, 3: locale code (fr_FR).
-#. translators: 1: site name, 2: other site name, 3: locale code (fr_FR).
+#. translators: 1: a site (its name and address, or its address alone), 2: the other site (the same way), 3: locale code (fr_FR).
 #: includes/class-groups.php:355
 #: build/network.js:228
 #, js-format,php-format
@@ -491,19 +490,14 @@ msgid "Copy to %s as drafts"
 msgstr ""
 
 #. translators: 1: post title, 2: error message.
-#. translators: 1: language name, 2: error message.
-#. translators: 1: media title, 2: what happened to it.
-#. translators: 1: site name, 2: language name (Français (France)).
-#: includes/copy/class-bulk.php:113
-#: build/editor.js:6
-#: build/editor.js:7
-#: build/network.js:227
-#, js-format,php-format
+#: includes/copy/class-bulk.php:117
+#, php-format
+msgctxt "post title and error message"
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: 1: number of posts, 2: site name and address.
-#: includes/copy/class-bulk.php:161
+#: includes/copy/class-bulk.php:165
 #, php-format
 msgid "%1$d post copied to %2$s as a draft."
 msgid_plural "%1$d posts copied to %2$s as drafts."
@@ -511,7 +505,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of posts.
-#: includes/copy/class-bulk.php:169
+#: includes/copy/class-bulk.php:173
 #, php-format
 msgid "%d post already has a translation there and was not copied."
 msgid_plural "%d posts already have a translation there and were not copied."
@@ -519,7 +513,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of posts.
-#: includes/copy/class-bulk.php:176
+#: includes/copy/class-bulk.php:180
 #, php-format
 msgid "%d post could not be copied:"
 msgid_plural "%d posts could not be copied:"
@@ -527,7 +521,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of posts not copied yet, 2: number of posts copied per run.
-#: includes/copy/class-bulk.php:183
+#: includes/copy/class-bulk.php:187
 #, php-format
 msgid "%1$d more post was selected: posts are copied %2$d at a time, so run the action again (posts already copied are skipped)."
 msgid_plural "%1$d more posts were selected: posts are copied %2$d at a time, so run the action again (posts already copied are skipped)."
@@ -685,6 +679,20 @@ msgid "%d image or file cannot be copied: the content keeps its address."
 msgid_plural "%d images or files cannot be copied: the content keeps their addresses."
 msgstr[0] ""
 msgstr[1] ""
+
+#. translators: 1: language name, 2: error message.
+#: build/editor.js:6
+#, js-format
+msgctxt "language name and error message"
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: 1: media title, 2: what happened to it.
+#: build/editor.js:7
+#, js-format
+msgctxt "media title and what happened to it"
+msgid "%1$s: %2$s"
+msgstr ""
 
 #: build/editor.js:7
 #: build/editor.js:10
@@ -858,6 +866,13 @@ msgstr ""
 
 #: build/language-item.js:2
 msgid "Language item: this site is in no language group, so it shows nothing."
+msgstr ""
+
+#. translators: 1: site name, 2: language name (Français (France)).
+#: build/network.js:227
+#, js-format
+msgctxt "site name and language name"
+msgid "%1$s: %2$s"
 msgstr ""
 
 #: build/network.js:227

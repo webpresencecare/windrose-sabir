@@ -9,7 +9,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { test, expect } from '@playwright/test';
-import { expectAccessible, HOST, WP_CLI_PATH, siteUploads, testData } from './helpers.mjs';
+import { expectAccessible, HOST, WP_CLI_PATH, siteUploads, testData, either, eitherWith } from './helpers.mjs';
 
 const BASE = `https://${ HOST }`;
 const EN = '/sabir-e2e-en/';
@@ -136,7 +136,7 @@ async function openLanguagesPanel( page, path, post ) {
 		window.wp.data.dispatch( 'core/preferences' ).set( 'core/edit-post', 'welcomeGuide', false );
 		window.wp.data.dispatch( 'core/edit-post' ).openGeneralSidebar( 'edit-post/document' );
 	} );
-	const toggle = page.getByRole( 'button', { name: 'Languages', exact: true } );
+	const toggle = page.getByRole( 'button', { name: either( 'Languages', true ), exact: true } );
 	await expect( toggle ).toBeVisible();
 	if ( 'false' === ( await toggle.getAttribute( 'aria-expanded' ) ) ) {
 		await toggle.click();
@@ -153,7 +153,7 @@ test( 'Languages panel: copy the article to French as a linked draft', async ( {
 	await expectAccessible( page, '.windrose-sabir-languages' );
 
 	const copied = page.waitForResponse( ( r ) => r.url().includes( `windrose-sabir/v1/copy/${ state.post }` ) && r.request().method() === 'POST' );
-	await panel.getByRole( 'button', { name: 'Copy as drafts' } ).click();
+	await panel.getByRole( 'button', { name: either( 'Copy as drafts' ) } ).click();
 	const result = ( await ( await copied ).json() ).results[ 0 ];
 	expect( result.ok ).toBe( true );
 	state.draft = result.post;
@@ -182,7 +182,7 @@ for ( const [ key, label, expected ] of [
 		await expectAccessible( page, '.windrose-sabir-languages' );
 
 		const copied = page.waitForResponse( ( r ) => r.url().includes( `windrose-sabir/v1/copy/${ post }` ) && r.request().method() === 'POST' );
-		await panel.getByRole( 'button', { name: 'Copy as drafts' } ).click();
+		await panel.getByRole( 'button', { name: either( 'Copy as drafts' ) } ).click();
 		const result = ( await ( await copied ).json() ).results[ 0 ];
 		expect( result.ok, result.error ).toBe( true );
 		const content = JSON.parse( wpAt( FR, 'post', 'get', String( result.post ), '--format=json' ) ).post_content;
@@ -287,7 +287,7 @@ test( 'the language item follows the network setting, and its dropdown form', as
 		await page.goto( frUrl );
 		const details = page.locator( 'header details.windrose-language-item__details:visible' ).first();
 		const summary = details.locator( 'summary' );
-		await expect( summary ).toHaveAttribute( 'aria-label', 'Language: FR (Français)' );
+		await expect( summary ).toHaveAttribute( 'aria-label', eitherWith( 'Language: %s', 'FR (Français)' ) );
 		const english = details.locator( 'a[hreflang="en"]' );
 		await expect( english ).toBeHidden();
 		await summary.focus();
@@ -320,10 +320,10 @@ test( 'the language item block in the editor and Site Health on the French site'
 	await page.goto( `${ FR }wp-admin/site-health.php` );
 	// Good results are in the "Passed tests" list (the French admin translates the button, not our text).
 	await expect( page.locator( '.site-health-view-passed' ) ).toBeVisible( { timeout: 30000 } );
-	await expect( page.locator( '#health-check-issues-good' ).getByText( 'The header has a language item' ) ).toBeAttached( { timeout: 30000 } );
+	await expect( page.locator( '#health-check-issues-good' ).getByText( either( 'The header has a language item' ) ) ).toBeAttached( { timeout: 30000 } );
 	await page.locator( '.site-health-view-passed' ).click();
-	await expect( page.locator( '#health-check-issues-good' ).getByText( 'The header has a language item' ) ).toBeVisible();
-	await expect( page.locator( '#health-check-issues-good' ).getByText( 'Translation links fit the language group' ) ).toBeVisible();
+	await expect( page.locator( '#health-check-issues-good' ).getByText( either( 'The header has a language item' ) ) ).toBeVisible();
+	await expect( page.locator( '#health-check-issues-good' ).getByText( either( 'Translation links fit the language group' ) ) ).toBeVisible();
 
 	// The block offers its settings and previews the group's languages.
 	await page.goto( `${ FR }wp-admin/post-new.php` );
@@ -342,8 +342,8 @@ test( 'the language item block in the editor and Site Health on the French site'
 	await page.getByRole( 'combobox', { name: /^(Show|Afficher)$/ } ).selectOption( 'code' );
 	await expect( canvas.locator( '.windrose-language-item-editor' ) ).toContainText( 'EN' );
 	// Unset settings name what the network setting gives here; the dropdown previews the current language.
-	await expect( page.getByRole( 'combobox', { name: 'Current language' } ).locator( 'option' ).first() ).toHaveText( /\(.+\)/ );
-	await page.getByRole( 'combobox', { name: 'Form' } ).selectOption( 'dropdown' );
+	await expect( page.getByRole( 'combobox', { name: either( 'Current language' ) } ).locator( 'option' ).first() ).toHaveText( /\(.+\)/ );
+	await page.getByRole( 'combobox', { name: either( 'Form' ) } ).selectOption( 'dropdown' );
 	await expect( canvas.locator( '.windrose-language-item-editor .windrose-language-item__toggle' ) ).toContainText( 'FR' );
 	await expectAccessible( page, '.block-editor-block-inspector' );
 	tryWp( FR, 'post', 'delete', String( id ), '--force' );
@@ -360,11 +360,11 @@ test( 'bulk action and the Copy settings on the MSLS settings page', async ( { p
 	expect( Object.keys( links ) ).toEqual( [ 'fr_FR' ] );
 
 	await page.goto( `${ FR }wp-admin/options-general.php?page=MslsAdmin` );
-	const section = page.getByRole( 'heading', { name: 'Copy (Windrose Sabir)' } );
+	const section = page.getByRole( 'heading', { name: either( 'Copy (Windrose Sabir)' ) } );
 	await expect( section ).toBeVisible();
-	await page.getByRole( 'radio', { name: /Leave them out/ } ).check();
+	await page.getByRole( 'radio', { name: either( 'Leave them out' ) } ).check();
 	await page.locator( 'input[name="Submit"]' ).click();
-	await expect( page.getByRole( 'radio', { name: /Leave them out/ } ) ).toBeChecked();
+	await expect( page.getByRole( 'radio', { name: either( 'Leave them out' ) } ) ).toBeChecked();
 	expect( JSON.parse( wpAt( FR, 'option', 'get', 'windrose_sabir_site', '--format=json' ) ).terms ).toBe( 'skip' );
 	await expectAccessible( page, '#wpbody-content' );
 } );

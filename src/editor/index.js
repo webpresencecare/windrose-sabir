@@ -19,7 +19,7 @@ import {
 	RadioControl,
 	Spinner,
 } from '@wordpress/components';
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { __, _n, _x, sprintf } from '@wordpress/i18n';
 import { speak } from '@wordpress/a11y';
 import apiFetch from '@wordpress/api-fetch';
 
@@ -118,7 +118,11 @@ function Result( { result, targets } ) {
 			<Notice status="error" isDismissible={ false }>
 				{ sprintf(
 					/* translators: 1: language name, 2: error message. */
-					__( '%1$s: %2$s', 'windrose-sabir' ),
+					_x(
+						'%1$s: %2$s',
+						'language name and error message',
+						'windrose-sabir'
+					),
 					language,
 					result.error
 				) }
@@ -129,7 +133,11 @@ function Result( { result, targets } ) {
 		...result.images.map( ( image ) =>
 			sprintf(
 				/* translators: 1: media title, 2: what happened to it. */
-				__( '%1$s: %2$s', 'windrose-sabir' ),
+				_x(
+					'%1$s: %2$s',
+					'media title and what happened to it',
+					'windrose-sabir'
+				),
 				image.title || __( '(no title)', 'windrose-sabir' ),
 				image.text
 			)

@@ -351,7 +351,7 @@ final class Groups {
 				return new WP_Error(
 					'windrose_sabir_group_sites',
 					sprintf(
-						/* translators: 1: site name and address, 2: other site name and address, 3: locale code (fr_FR). */
+						/* translators: 1: a site (its name and address, or its address alone), 2: the other site (the same way), 3: locale code (fr_FR). */
 						__( '%1$s and %2$s both use the language %3$s. A language group holds one site per language.', 'windrose-sabir' ),
 						self::site_label( $locales[ $locale ] ),
 						self::site_label( $site_id ),
