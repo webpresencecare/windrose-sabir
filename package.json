@@ -1,0 +1,31 @@
+{
+  "name": "windrose-sabir",
+  "version": "0.5.4",
+  "private": true,
+  "description": "Windrose Sabir: network admin screens, the Languages panel (Copy) and the language item block.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "wp-scripts build network=./src/network/index.js editor=./src/editor/index.js language-item=./src/language-item/index.js --output-path=build",
+    "postbuild": "node bin/guard-build.mjs && node bin/third-party-notices.js",
+    "start": "wp-scripts start network=./src/network/index.js editor=./src/editor/index.js language-item=./src/language-item/index.js --output-path=build",
+    "lint:js": "wp-scripts lint-js src"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "38.0.1"
+  },
+  "dependencies": {
+    "@wordpress/a11y": "5.4.1",
+    "@wordpress/api-fetch": "8.4.1",
+    "@wordpress/block-editor": "20.3.1",
+    "@wordpress/blocks": "17.4.1",
+    "@wordpress/components": "45.2.1",
+    "@wordpress/data": "11.4.1",
+    "@wordpress/dataviews": "22.3.1",
+    "@wordpress/editor": "16.4.1",
+    "@wordpress/element": "10.4.1",
+    "@wordpress/hooks": "5.4.1",
+    "@wordpress/i18n": "7.4.1",
+    "@wordpress/icons": "21.2.1",
+    "@wordpress/plugins": "8.4.1"
+  }
+}
