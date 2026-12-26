@@ -5,7 +5,7 @@ Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
 Requires Plugins: multisite-language-switcher
-Stable tag: 0.5.4
+Stable tag: 0.5.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,9 @@ Uninstalling removes the language groups, the module and display settings, each 
 Yes. I write the Windrose plugins and themes with Claude Code, Anthropic's AI coding assistant: I design each feature, test it on real sites and review every release, and every commit written with Claude says so. Independent reviews are welcome on GitHub.
 
 == Changelog ==
+
+= 0.5.5 =
+* French translation (fr_FR): every text of the plugin, in the release zip. No change in behavior.
 
 = 0.5.4 =
 * WP-CLI: `wp windrose-sabir logbook export` now refuses while the Logbook module is switched off, as the Logbook screen and its downloads already did.

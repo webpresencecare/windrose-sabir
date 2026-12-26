@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T06:10:29+01:00\n"
-"Project-Id-Version: Windrose Sabir - Languages 0.5.4\n"
+"POT-Creation-Date: 2026-12-26T09:52:44+01:00\n"
+"Project-Id-Version: Windrose Sabir - Languages 0.5.5\n"
 "Report-Msgid-Bugs-To: https://github.com/webpresencecare/windrose-sabir/issues\n"
 "X-Domain: windrose-sabir\n"
 "X-Generator: WP-CLI 3.1.0-alpha-909b036\n"
@@ -145,68 +145,68 @@ msgstr ""
 msgid "Language code"
 msgstr ""
 
-#: includes/class-groups.php:71
+#: includes/class-groups.php:70
 msgid "The Windrose Sabir language group of this site (0: none)."
 msgstr ""
 
 #. translators: %d: site ID.
-#: includes/class-groups.php:205
+#: includes/class-groups.php:204
 #, php-format
 msgid "Site %d"
 msgstr ""
 
 #. translators: 1: site name, 2: site address.
-#: includes/class-groups.php:211
+#: includes/class-groups.php:210
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: includes/class-groups.php:229
-#: includes/class-groups.php:302
+#: includes/class-groups.php:228
+#: includes/class-groups.php:301
 msgid "This language group no longer exists."
 msgstr ""
 
-#: includes/class-groups.php:234
+#: includes/class-groups.php:233
 #: build/network.js:227
 msgid "Give the language group a name."
 msgstr ""
 
 #. translators: %d: maximum number of characters.
-#: includes/class-groups.php:240
+#: includes/class-groups.php:239
 #, php-format
 msgid "The name of a language group can have up to %d characters."
 msgstr ""
 
 #. translators: %s: group name.
-#: includes/class-groups.php:249
+#: includes/class-groups.php:248
 #, php-format
 msgid "Another language group is already called “%s”."
 msgstr ""
 
-#: includes/class-groups.php:257
+#: includes/class-groups.php:256
 #: build/network.js:227
 msgid "Choose at least two sites: a language group links sites that are translations of each other."
 msgstr ""
 
-#: includes/class-groups.php:264
+#: includes/class-groups.php:263
 msgid "The main site must be one of the sites of the language group."
 msgstr ""
 
 #. translators: %d: site ID.
-#: includes/class-groups.php:332
+#: includes/class-groups.php:331
 #, php-format
 msgid "Site %d does not exist on this network."
 msgstr ""
 
 #. translators: 1: site name and address, 2: group name.
-#: includes/class-groups.php:343
+#: includes/class-groups.php:342
 #, php-format
 msgid "%1$s is already in the language group “%2$s”. A site can be in one language group only."
 msgstr ""
 
 #. translators: 1: site name and address, 2: other site name and address, 3: locale code (fr_FR).
 #. translators: 1: site name, 2: other site name, 3: locale code (fr_FR).
-#: includes/class-groups.php:356
+#: includes/class-groups.php:355
 #: build/network.js:228
 #, js-format,php-format
 msgid "%1$s and %2$s both use the language %3$s. A language group holds one site per language."
