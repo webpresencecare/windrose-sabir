@@ -1,7 +1,7 @@
 <?php
 /**
  * Custom fields of a copy: only an allow list, by default the page template (`_wp_page_template`) and footnotes
- * (`footnotes`). Filter `windrose_sabir_copy_meta_keys` adds others, per post type and site.
+ * (`footnotes`, translated when the copy is). Filter `windrose_sabir_copy_meta_keys` adds others, per post type and site.
  *
  * @package Windrose\Sabir
  */
@@ -58,6 +58,9 @@ final class Importer_Meta extends BaseImporter {
 				return $values;
 			}
 		);
+		if ( isset( $values['footnotes'], $job->texts['footnotes'] ) ) {
+			$values['footnotes'] = array( $job->texts['footnotes'] );
+		}
 		$target = $job->target_id;
 		if ( $target < 1 ) {
 			return $data;

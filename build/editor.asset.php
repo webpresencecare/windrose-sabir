@@ -8,7 +8,9 @@
 		'wp-editor',
 		'wp-element',
 		'wp-i18n',
-		'wp-plugins'
+		'wp-plugins',
+		'wp-preferences',
+		'wp-url'
 	),
-	'version' => '3b1e78cec32e9e62168b'
+	'version' => '860d3b708d296d403ab0'
 );

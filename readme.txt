@@ -5,7 +5,7 @@ Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
 Requires Plugins: multisite-language-switcher
-Stable tag: 0.5.6
+Stable tag: 0.6.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,16 @@ Each site's settings page of Multisite Language Switcher says which group the si
 
 **Copy**: in the block editor, the Languages panel copies a post to the other sites of its group as drafts, linked as translations, so an editor there translates and publishes it. Title, blocks, excerpt, captions and credits, the featured image, categories and tags (their translations, or new terms to translate) and the page template come along. Images: with Windrose Anchors, you choose network items of the target site's media hub (images not shared yet are shared first when you may; with Anchors 0.5.0 also images of drafts not published yet) or copies of the files; without Anchors the files are copied into the other site's media library. Rights are checked on the other site, and the copied content follows that site's rules. A file is copied only when you may read that media item on the site that holds it. Also a bulk action in the post lists.
 
+**Copy and translate** (off until a network administrator switches on Translate in Network Admin, Windrose Sabir, Modules): the same copy with its texts already translated. Always a draft: read it before you publish it. There are three ways, and each person can use the one that suits them:
+
+* **In the browser: free.** Chrome and Edge on a computer have a translator of their own. Nothing to set up, no key, and the texts stay on the computer; the browser downloads each language once. The translations are simpler: expect more to correct. In the editor only.
+* **With an AI service connected in WordPress: paid.** Better translations with one click, in the editor and for several posts at once in the post lists. It needs an API key in WordPress's own Settings, Connectors. The service bills its use, usually apart from a chat subscription.
+* **From your own AI app, such as Claude or ChatGPT: included in your plan there.** Better translations too, without an API key. You ask for them in the app's chat, not in WordPress, for example: "Translate the post Spring fields into French." The app must be connected to the site the post is on, with an MCP plugin such as Easy MCP AI, Novamira or MCP Adapter (none of them is part of Windrose Sabir). Allow it the three Windrose Sabir abilities: find posts, read the texts of a post, create the translated draft. Not every plan allows such a connection.
+
+**Testers welcome.** Copy and translate is new. I tested the translation in the browser myself. The AI service was tested with a stand-in only, and the AI app through the MCP Adapter plugin's command line only, not yet with a real service or app. If you try one of them, please tell me how it went, also when it worked: which service, app or MCP plugin, which languages, and how long the post was. https://github.com/webpresencecare/windrose-sabir/issues
+
+Translated are the title, the excerpt, the text of WordPress's own blocks (paragraphs, headings, lists, quotes, buttons, tables...), footnotes, and the alternative texts and captions of images; code, custom HTML, shortcodes and the texts of other plugins' blocks stay as they are. Layout, links and media are those of a plain copy: a translation that changes the links or formatting is not used, and that text stays in the source language. Windrose Sabir holds no key of its own.
+
 **Language item**: a block for the Navigation block (or anywhere) linking to the current page in the group's other languages, as a list or a dropdown, with each language's name in its own language (or its code, or both), and the lang and hreflang attributes; the current language is plain text, not a link. It follows Windrose Sabir's network settings or each site's Multisite Language Switcher settings; each block can override them. A network setting shows Multisite Language Switcher's own switcher with names or codes instead of flags.
 
 **Translation links**: Network Admin, Windrose Sabir, Translation links lists the links that no longer fit their group (after a site changed group, or a post was deleted), and removes them after a confirmation. Site Health warns about them on each site.
@@ -42,11 +52,17 @@ Security: please report vulnerabilities privately through GitHub: https://github
 
 == External services ==
 
-None. The bundled update library contacts the GitHub API (api.github.com) to check for and download updates of Windrose plugins: sent are the repository name and a "Windrose" User-Agent. GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service, privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+**The AI service you connect** (only with the Translate module, off by default). When someone chooses "Copy and translate" with that service, WordPress's AI client sends the texts of that post (title, excerpt, text of its blocks, footnotes, and the alternative texts and captions of its images), with the names of the two languages, to the service connected on that site in Settings, Connectors. The screen names the service beforehand, and nothing is sent at any other moment. To see which services are ready, WordPress may ask the connected service for its list of models; no text of the site is sent then. Which service it is, and under which terms, is your choice: read the terms and privacy policy of the service you connect.
+
+**The browser's translator** (only with the Translate module). When someone translates in the browser, the texts are translated on that person's computer and sent to no one. Chrome or Edge downloads the language from its maker the first time, as any other part of the browser: Google (https://policies.google.com/privacy) or Microsoft (https://www.microsoft.com/privacy/privacystatement).
+
+**Your own AI app** (only with the Translate module and an MCP plugin you install). Windrose Sabir contacts no AI app. It offers three abilities through WordPress's Abilities API; an app you connected with an MCP plugin can use them with your rights, and then receives the texts of the posts you ask it to translate. Read the terms of the app and of the MCP plugin.
+
+**GitHub.** The bundled update library contacts the GitHub API (api.github.com) to check for and download updates of Windrose plugins: sent are the repository name and a "Windrose" User-Agent. GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service, privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Privacy ==
 
-Windrose Sabir collects nothing about visitors, sets no cookies and contacts no other service. Copy moves content between sites of the network only. Suggested privacy policy text is added under Settings, Privacy, Policy guide.
+Windrose Sabir collects nothing about visitors, sets no cookies and contacts no other service than those above. Copy moves content between sites of the network only; Copy and translate gives the texts of a post to the browser, the AI service or the AI app you chose for it, and nothing about visitors. Suggested privacy policy text is added under Settings, Privacy, Policy guide.
 
 == Uninstall ==
 
@@ -59,6 +75,15 @@ Uninstalling removes the language groups, the module and display settings, each 
 Yes. I write the Windrose plugins and themes with Claude Code, Anthropic's AI coding assistant: I design each feature, test it on real sites and review every release, and every commit written with Claude says so. Independent reviews are welcome on GitHub.
 
 == Changelog ==
+
+= 0.6.0 =
+* New: Copy and translate. Next to Copy, in the Languages panel of the editor and in the bulk actions of the post lists: the same linked draft, its texts already translated. Off until a network administrator switches on Translate (Network Admin, Windrose Sabir, Modules), where the ways to translate are explained.
+* In the browser: free, with the translator of Chrome or Edge on a computer. The texts stay on the computer; expect simpler translations.
+* With the AI service the site is connected to in Settings, Connectors (its use is billed by the service). Windrose Sabir holds no key, names the service before anything is sent, and sends nothing unless someone asks for it.
+* From your own AI app, such as Claude or ChatGPT: three abilities (find posts, read the texts of a post, create the translated draft) for an MCP plugin of your choice.
+* A translation that changes the links or formatting of a text is not used: that text stays in the source language, and the result says so.
+* Testers welcome, above all for the AI service and the AI app: see the description.
+* The suggested privacy policy text speaks of translations while Translate is on.
 
 = 0.5.6 =
 * Copy to several posts at once: a post without a title, or one that is gone, is listed as "(no title)" in the list of what failed (before: an empty name).

@@ -1,10 +1,10 @@
-# French translation of Windrose Sabir - Languages 0.5.6.
+# French translation of Windrose Sabir - Languages 0.6.0.
 # This file is distributed under the same license as the plugin (GPL-2.0-or-later).
 msgid ""
 msgstr ""
-"Project-Id-Version: Windrose Sabir - Languages 0.5.6\n"
+"Project-Id-Version: Windrose Sabir - Languages 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/webpresencecare/windrose-sabir/issues\n"
-"POT-Creation-Date: 2026-12-26T14:02:15+01:00\n"
+"POT-Creation-Date: 2026-12-28T09:56:28+01:00\n"
 "PO-Revision-Date: 2026-12-26 08:21:18+0000\n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
@@ -97,11 +97,12 @@ msgstr "Windrose n’utilise plus de jeton GitHub : mettez à jour Windrose Hel
 
 #: includes/class-admin.php:71 includes/class-admin.php:73
 #: includes/class-admin.php:95 includes/class-admin.php:171
-#: includes/class-health.php:172 build/network.js:231 build/network.js:238
+#: includes/class-health.php:172 build/network.js:231 build/network.js:239
 msgid "Language groups"
 msgstr "Groupes de langues"
 
-#: includes/class-admin.php:71 includes/class-plugin.php:101
+#: includes/class-admin.php:71 includes/class-plugin.php:106
+#: includes/translate/class-abilities.php:72
 msgid "Windrose Sabir"
 msgstr "Windrose Sabir"
 
@@ -114,7 +115,7 @@ msgstr "Liens de traduction"
 msgid "Logbook"
 msgstr "Journal de bord"
 
-#: includes/class-admin.php:76 includes/class-admin.php:98 build/network.js:241
+#: includes/class-admin.php:76 includes/class-admin.php:98 build/network.js:242
 msgid "Modules"
 msgstr "Modules"
 
@@ -126,7 +127,7 @@ msgstr "Chargement…"
 msgid "This screen needs JavaScript."
 msgstr "Cet écran nécessite JavaScript."
 
-#: includes/class-cli.php:50 includes/class-rest.php:555
+#: includes/class-cli.php:50 includes/class-rest.php:572
 msgid "The Logbook module is switched off."
 msgstr "Le module Journal de bord est désactivé."
 
@@ -259,7 +260,7 @@ msgid "Multisite Language Switcher settings"
 msgstr "Réglages de Multisite Language Switcher"
 
 #: includes/class-health.php:178 includes/class-language-item.php:495
-#: includes/class-language-item.php:498 build/editor.js:10
+#: includes/class-language-item.php:498 build/editor.js:14
 #: build/language-item.js:2
 msgid "Languages"
 msgstr "Langues"
@@ -330,18 +331,18 @@ msgstr "Certains liens de traduction de ce site mènent à des publications ou �
 msgid "Language: %s"
 msgstr "Langue : %s"
 
-#: includes/class-links.php:392
+#: includes/class-links.php:406
 msgid "this language group"
 msgstr "ce groupe de langues"
 
 #. translators: %s: group name.
-#: includes/class-links.php:394
+#: includes/class-links.php:408
 #, php-format
 msgid "“%s”"
 msgstr "« %s »"
 
 #. translators: 1: site name and address, 2: number of links, 3: language name, 4: group name, 5: site name and address.
-#: includes/class-links.php:412
+#: includes/class-links.php:426
 #, php-format
 msgid "%1$s has %2$d translation link to %3$s. In %4$s, %3$s is %5$s: the link will point to that site."
 msgid_plural "%1$s has %2$d translation links to %3$s. In %4$s, %3$s is %5$s: the links will point to that site."
@@ -349,7 +350,7 @@ msgstr[0] "%1$s a %2$d lien de traduction vers %3$s. Dans %4$s, %3$s correspond 
 msgstr[1] "%1$s a %2$d liens de traduction vers %3$s. Dans %4$s, %3$s correspond à %5$s : les liens pointeront vers ce site."
 
 #. translators: 1: site name and address, 2: number of links, 3: language name, 4: group name.
-#: includes/class-links.php:426
+#: includes/class-links.php:440
 #, php-format
 msgid "%1$s has %2$d translation link to %3$s. No site of %4$s uses %3$s, so the link will lead nowhere."
 msgid_plural "%1$s has %2$d translation links to %3$s. No site of %4$s uses %3$s, so the links will lead nowhere."
@@ -357,7 +358,7 @@ msgstr[0] "%1$s a %2$d lien de traduction vers %3$s. Aucun site de %4$s n’util
 msgstr[1] "%1$s a %2$d liens de traduction vers %3$s. Aucun site de %4$s n’utilise %3$s : les liens ne mèneront donc nulle part."
 
 #. translators: 1: site name and address, 2: number of links.
-#: includes/class-links.php:445
+#: includes/class-links.php:459
 #, php-format
 msgid "%1$s leaves the group: its %2$d translation link is kept, but not shown while the site is in no language group."
 msgid_plural "%1$s leaves the group: its %2$d translation links are kept, but not shown while the site is in no language group."
@@ -426,59 +427,77 @@ msgstr "Ce site ne fait partie d’aucun groupe de langues : Multisite Language
 msgid "This site is in the language group “%1$s”. Its translations can be on: %2$s."
 msgstr "Ce site fait partie du groupe de langues « %1$s ». Ses traductions peuvent se trouver sur : %2$s."
 
-#: includes/class-plugin.php:76
+#: includes/class-plugin.php:78
 msgid "Windrose Sabir works on a multisite network only. It does nothing on this single site."
 msgstr "Windrose Sabir ne fonctionne que sur un réseau multisite. Il ne fait rien sur ce site unique."
 
-#: includes/class-plugin.php:88
+#: includes/class-plugin.php:90
 msgid "Windrose Sabir needs Multisite Language Switcher: language groups have no effect until it is active."
 msgstr "Windrose Sabir nécessite Multisite Language Switcher : les groupes de langues n’ont aucun effet tant qu’il n’est pas actif."
 
-#: includes/class-plugin.php:100
-msgid "Windrose Sabir collects nothing about visitors, sets no cookies and contacts no other service. It chooses which sites of this network are linked as translations of each other, and copies content between them when an editor asks for it."
-msgstr "Windrose Sabir ne collecte rien sur les internautes, ne dépose aucun cookie et ne contacte aucun autre service. Il choisit quels sites de ce réseau sont liés comme traductions les uns des autres, et copie du contenu entre eux quand une personne chargée de l’édition le demande."
+#: includes/class-plugin.php:102
+msgid "Windrose Sabir collects nothing about visitors and sets no cookies. It chooses which sites of this network are linked as translations of each other, and copies content between them when an editor asks for it."
+msgstr "Windrose Sabir ne collecte rien sur les internautes et ne dépose aucun cookie. Il choisit quels sites de ce réseau sont liés comme traductions les uns des autres, et copie du contenu entre eux quand une personne chargée de l’édition le demande."
 
-#: includes/class-rest.php:469
+#: includes/class-plugin.php:104
+msgid "When an editor has a post translated, its texts (title, excerpt, content, footnotes, and the alternative texts and captions of its images) are translated in the editor’s own browser, which sends them nowhere, or by an AI service: the one connected to this site, or the editor’s own AI app. Nothing is sent otherwise, and nothing about visitors, unless a post itself names them. Name the AI services you use here, with a link to their privacy policies, or remove this paragraph when only the browser translates."
+msgstr "Quand une personne chargée de l’édition fait traduire une publication, ses textes (titre, extrait, contenu, notes de bas de page, ainsi que les textes alternatifs et les légendes de ses images) sont traduits dans son propre navigateur, qui ne les envoie nulle part, ou par un service d’IA : celui qui est connecté à ce site, ou sa propre application d’IA. Rien n’est envoyé dans les autres cas, ni rien sur les personnes qui visitent le site, sauf si une publication les nomme elle-même. Nommez ici les services d’IA que vous utilisez, avec un lien vers leur politique de confidentialité, ou retirez ce paragraphe si seul le navigateur traduit."
+
+#: includes/class-rest.php:486
 msgid "No site of the group uses this language"
 msgstr "Aucun site du groupe n’utilise cette langue"
 
-#: includes/class-rest.php:470
+#: includes/class-rest.php:487
 msgid "The post or term no longer exists there"
 msgstr "La publication ou le terme n’y existe plus"
 
-#: includes/class-rest.php:471
+#: includes/class-rest.php:488
 msgid "It does not link back: it belongs to another translation"
 msgstr "Pas de lien en retour : il appartient à une autre traduction"
 
-#: includes/class-rest.php:472
+#: includes/class-rest.php:489
 msgid "It names the site’s own language"
 msgstr "Il désigne la propre langue du site"
 
-#: includes/class-rest.php:473
+#: includes/class-rest.php:490
 msgid "Not a language and an ID"
 msgstr "Pas une langue suivie d’un ID"
 
 #. translators: %d: post or term ID.
-#: includes/class-rest.php:486
+#: includes/class-rest.php:503
 #, php-format
 msgid "(no title, ID %d)"
 msgstr "(sans titre, ID %d)"
 
 #. translators: %s: language name (Français).
-#: includes/copy/class-bulk.php:70
+#: includes/copy/class-bulk.php:79
 #, php-format
 msgid "Copy to %s as drafts"
 msgstr "Copier en %s comme brouillons"
 
+#. translators: 1: language name (Français), 2: name of the translation service.
+#: includes/copy/class-bulk.php:90
+#, php-format
+msgid "Copy to %1$s as drafts, translated by %2$s"
+msgstr "Copier en %1$s comme brouillons, traduits par %2$s"
+
 #. translators: 1: post title, 2: error message.
-#: includes/copy/class-bulk.php:117
+#: includes/copy/class-bulk.php:180
 #, php-format
 msgctxt "post title and error message"
 msgid "%1$s: %2$s"
 msgstr "%1$s : %2$s"
 
 #. translators: 1: number of posts, 2: site name and address.
-#: includes/copy/class-bulk.php:165
+#: includes/copy/class-bulk.php:216
+#, php-format
+msgid "%1$d post copied to %2$s and translated, as a draft to review."
+msgid_plural "%1$d posts copied to %2$s and translated, as drafts to review."
+msgstr[0] "%1$d publication copiée sur %2$s et traduite, comme brouillon à relire."
+msgstr[1] "%1$d publications copiées sur %2$s et traduites, comme brouillons à relire."
+
+#. translators: 1: number of posts, 2: site name and address.
+#: includes/copy/class-bulk.php:223
 #, php-format
 msgid "%1$d post copied to %2$s as a draft."
 msgid_plural "%1$d posts copied to %2$s as drafts."
@@ -486,7 +505,7 @@ msgstr[0] "%1$d publication copiée sur %2$s comme brouillon."
 msgstr[1] "%1$d publications copiées sur %2$s comme brouillons."
 
 #. translators: %d: number of posts.
-#: includes/copy/class-bulk.php:173
+#: includes/copy/class-bulk.php:231
 #, php-format
 msgid "%d post already has a translation there and was not copied."
 msgid_plural "%d posts already have a translation there and were not copied."
@@ -494,138 +513,248 @@ msgstr[0] "%d publication a déjà une traduction sur ce site et n’a pas été
 msgstr[1] "%d publications ont déjà une traduction sur ce site et n’ont pas été copiées."
 
 #. translators: %d: number of posts.
-#: includes/copy/class-bulk.php:180
+#: includes/copy/class-bulk.php:238
 #, php-format
-msgid "%d post could not be copied:"
-msgid_plural "%d posts could not be copied:"
-msgstr[0] "%d publication n’a pas pu être copiée :"
-msgstr[1] "%d publications n’ont pas pu être copiées :"
+msgid "%d post could not be copied."
+msgid_plural "%d posts could not be copied."
+msgstr[0] "%d publication n’a pas pu être copiée."
+msgstr[1] "%d publications n’ont pas pu être copiées."
 
 #. translators: 1: number of posts not copied yet, 2: number of posts copied per run.
-#: includes/copy/class-bulk.php:187
+#: includes/copy/class-bulk.php:245
 #, php-format
 msgid "%1$d more post was selected: posts are copied %2$d at a time, so run the action again (posts already copied are skipped)."
 msgid_plural "%1$d more posts were selected: posts are copied %2$d at a time, so run the action again (posts already copied are skipped)."
 msgstr[0] "%1$d autre publication était sélectionnée : les publications sont copiées par lots de %2$d, relancez donc l’action (les publications déjà copiées sont ignorées)."
 msgstr[1] "%1$d autres publications étaient sélectionnées : les publications sont copiées par lots de %2$d, relancez donc l’action (les publications déjà copiées sont ignorées)."
 
-#: includes/copy/class-copier.php:70 includes/copy/class-editor.php:96
+#: includes/copy/class-copier.php:75 includes/copy/class-editor.php:128
 msgid "Copy is switched off on this network."
 msgstr "La copie est désactivée sur ce réseau."
 
-#: includes/copy/class-copier.php:75
+#: includes/copy/class-copier.php:80
 msgid "This site is in no language group."
 msgstr "Ce site ne fait partie d’aucun groupe de langues."
 
-#: includes/copy/class-copier.php:78
+#: includes/copy/class-copier.php:83
 msgid "This site is not in the language group of this site."
 msgstr "Le site cible ne fait pas partie du groupe de langues de ce site."
 
-#: includes/copy/class-copier.php:82
+#: includes/copy/class-copier.php:87
 msgid "This site is archived or deleted."
 msgstr "Ce site est archivé ou supprimé."
 
-#: includes/copy/class-copier.php:85
+#: includes/copy/class-copier.php:90
 msgid "This content type is not copied to other languages on this site."
 msgstr "Ce type de contenu n’est pas copié vers d’autres langues sur ce site."
 
-#: includes/copy/class-copier.php:88
+#: includes/copy/class-copier.php:93
 msgid "You may not read this post."
 msgstr "Vous n’avez pas le droit de lire cette publication."
 
-#: includes/copy/class-copier.php:93
+#: includes/copy/class-copier.php:98
 msgid "This post is protected by a password. Only people who may edit it can copy it."
 msgstr "Cette publication est protégée par un mot de passe. Seules les personnes qui ont le droit de la modifier peuvent la copier."
 
-#: includes/copy/class-copier.php:97
+#: includes/copy/class-copier.php:102
 msgid "You may not create this kind of content on that site."
 msgstr "Vous n’avez pas le droit de créer ce type de contenu sur ce site-là."
 
-#: includes/copy/class-copier.php:103
+#: includes/copy/class-copier.php:108
 msgid "This post already has a translation on that site."
 msgstr "Cette publication a déjà une traduction sur ce site-là."
 
-#: includes/copy/class-copier.php:188
+#: includes/copy/class-copier.php:230
 msgid "This post does not exist."
 msgstr "Cette publication n’existe pas."
 
 #. translators: %s: error message.
-#: includes/copy/class-copier.php:263
+#: includes/copy/class-copier.php:342
 #, php-format
 msgid "The copy failed and was undone: %s"
 msgstr "La copie a échoué et a été annulée : %s"
 
-#: includes/copy/class-media.php:635
+#: includes/copy/class-copier.php:350
+msgid "The post is translated, but not all alternative texts and captions in the media library."
+msgstr "La publication est traduite, mais pas tous les textes alternatifs ni toutes les légendes de la médiathèque."
+
+#. translators: %d: number of texts.
+#: includes/copy/class-copier.php:379
+#, php-format
+msgid "%d text stayed in the source language: its translation did not keep the links or formatting."
+msgid_plural "%d texts stayed in the source language: their translations did not keep the links or formatting."
+msgstr[0] "%d texte est resté dans la langue source : sa traduction n’a pas conservé les liens ou la mise en forme."
+msgstr[1] "%d textes sont restés dans la langue source : leurs traductions n’ont pas conservé les liens ou la mise en forme."
+
+#: includes/copy/class-editor.php:188
+msgid "Translations are for one site, and not together with a service."
+msgstr "Des traductions valent pour un seul site, et pas en même temps qu’un service."
+
+#: includes/copy/class-media.php:647
 msgid "The media hub’s own item."
 msgstr "Élément propre au hub de médias."
 
 #. translators: %s: media hub site name and address.
-#: includes/copy/class-media.php:638
+#: includes/copy/class-media.php:650
 #, php-format
 msgid "Network item from %s."
 msgstr "Élément du réseau provenant de %s."
 
 #. translators: %s: media hub site name and address.
-#: includes/copy/class-media.php:641
+#: includes/copy/class-media.php:653
 #, php-format
 msgid "Shared with the network on %s, then added as a network item."
 msgstr "Partagé avec le réseau sur %s, puis ajouté comme élément du réseau."
 
-#: includes/copy/class-media.php:644
+#: includes/copy/class-media.php:656
 msgid "An earlier copy of the same file is used."
 msgstr "Une copie antérieure du même fichier est utilisée."
 
-#: includes/copy/class-media.php:645
+#: includes/copy/class-media.php:657
 msgid "Copied as a file, as chosen."
 msgstr "Copié comme fichier, comme choisi."
 
-#: includes/copy/class-media.php:646 includes/copy/class-media.php:654
+#: includes/copy/class-media.php:658 includes/copy/class-media.php:666
 msgid "Copied as a file."
 msgstr "Copié comme fichier."
 
-#: includes/copy/class-media.php:647
+#: includes/copy/class-media.php:659
 msgid "Copied as a file: this site does not use network media."
 msgstr "Copié comme fichier : ce site n’utilise pas les médias du réseau."
 
-#: includes/copy/class-media.php:648
+#: includes/copy/class-media.php:660
 msgid "Copied as a file: it is not an item of this site’s media hub."
 msgstr "Copié comme fichier : il ne fait pas partie du hub de médias de ce site."
 
-#: includes/copy/class-media.php:649
+#: includes/copy/class-media.php:661
 msgid "Copied as a file: it is attached to a post that is not published on the media hub, and no network item could be made of it."
 msgstr "Copié comme fichier : il est joint à une publication qui n’est pas publiée sur le hub de médias, et aucun élément du réseau n’a pu en être créé."
 
-#: includes/copy/class-media.php:650
+#: includes/copy/class-media.php:662
 msgid "Copied as a file: it is not shared with the network, and you may not share it."
 msgstr "Copié comme fichier : il n’est pas partagé avec le réseau, et vous n’avez pas le droit de le partager."
 
 #. translators: %s: error message.
-#: includes/copy/class-media.php:652
+#: includes/copy/class-media.php:664
 #, php-format
 msgid "Copied as a file: the network item could not be added (%s)."
 msgstr "Copié comme fichier : l’élément du réseau n’a pas pu être ajouté (%s)."
 
-#: includes/copy/class-media.php:657
+#: includes/copy/class-media.php:669
 msgid "Not copied: you may not upload files on this site. The content keeps the file’s address on the other site."
 msgstr "Non copié : vous n’avez pas le droit de téléverser des fichiers sur ce site. Le contenu conserve l’adresse du fichier sur l’autre site."
 
-#: includes/copy/class-media.php:658
+#: includes/copy/class-media.php:670
 msgid "Not copied: you may not read this media item on its site. The content keeps the file’s address."
 msgstr "Non copié : vous n’avez pas le droit de lire ce média sur son site. Le contenu garde l’adresse du fichier."
 
-#: includes/copy/class-media.php:659
+#: includes/copy/class-media.php:671
 msgid "Not copied: its file was not found. The content keeps the file’s address."
 msgstr "Non copié : son fichier est introuvable. Le contenu conserve l’adresse du fichier."
 
-#: includes/copy/class-media.php:660
+#: includes/copy/class-media.php:672
 msgid "Not copied: this media item no longer exists. The content keeps the file’s address."
 msgstr "Non copié : ce média n’existe plus. Le contenu conserve l’adresse du fichier."
 
 #. translators: %s: error message.
-#: includes/copy/class-media.php:662
+#: includes/copy/class-media.php:674
 #, php-format
 msgid "Not copied (%s). The content keeps the file’s address."
 msgstr "Non copié (%s). Le contenu conserve l’adresse du fichier."
+
+#: includes/translate/class-abilities.php:73
+msgid "Translate posts to the other languages of the network."
+msgstr "Traduire des publications dans les autres langues du réseau."
+
+#: includes/translate/class-abilities.php:91
+msgid "Post ID on this site."
+msgstr "Identifiant de la publication sur ce site."
+
+#: includes/translate/class-abilities.php:96
+msgid "Language to translate to (WordPress locale)."
+msgstr "Langue de la traduction (locale de WordPress)."
+
+#: includes/translate/class-abilities.php:102
+msgid "Images: “network” uses network items where possible, “copy” copies the files. The same value for reading the texts and for creating the draft."
+msgstr "Images : « network » utilise des éléments du réseau quand c’est possible, « copy » copie les fichiers. La même valeur pour lire les textes et pour créer le brouillon."
+
+#: includes/translate/class-abilities.php:108
+msgid "Find posts and their translations"
+msgstr "Trouver des publications et leurs traductions"
+
+#: includes/translate/class-abilities.php:109
+msgid "Lists posts and pages of this site, newest first, with the languages they are translated to. Search by words in the title or content, or list the posts without a translation in one language: after creating drafts, read page 1 of that list again, since it has moved up."
+msgstr "Liste les articles et les pages de ce site, du plus récent au plus ancien, avec les langues dans lesquelles ils sont traduits. Cherchez des mots du titre ou du contenu, ou listez les publications sans traduction dans une langue : après avoir créé des brouillons, relisez la page 1 de cette liste, car elle s’est décalée."
+
+#: includes/translate/class-abilities.php:119
+msgid "Words to look for."
+msgstr "Mots à chercher."
+
+#: includes/translate/class-abilities.php:121
+msgid "Only posts without a translation in this language (WordPress locale)."
+msgstr "Seulement les publications sans traduction dans cette langue (locale de WordPress)."
+
+#: includes/translate/class-abilities.php:135
+msgid "The languages this site can be translated to: locale and name."
+msgstr "Les langues dans lesquelles ce site peut être traduit : locale et nom."
+
+#: includes/translate/class-abilities.php:151
+msgid "Read the texts of a post to translate"
+msgstr "Lire les textes d’une publication à traduire"
+
+#: includes/translate/class-abilities.php:152
+msgid "Gives every text of a post that needs a translation, each with an ID, and the rules for translating them. Translate them yourself, then create the draft with a translation for every ID. When “next” is not 0, read again with that offset: all texts are needed before the draft can be created."
+msgstr "Donne chaque texte d’une publication à traduire, avec un identifiant, et les règles de traduction. Traduisez-les vous-même, puis créez le brouillon avec une traduction pour chaque identifiant. Quand « next » n’est pas 0, lisez encore avec ce décalage : tous les textes sont nécessaires avant de pouvoir créer le brouillon."
+
+#: includes/translate/class-abilities.php:197
+msgid "Create a translated draft"
+msgstr "Créer un brouillon traduit"
+
+#: includes/translate/class-abilities.php:198
+msgid "Copies a post to the site of another language as a draft with your translations, linked as its translation, with its blocks, images and categories. Read the texts first. Nothing is published: a person reviews the draft. When a translation is missing or changed the HTML, no draft is made and the answer names the IDs to correct."
+msgstr "Copie une publication vers le site d’une autre langue comme brouillon avec vos traductions, liée comme sa traduction, avec ses blocs, ses images et ses catégories. Lisez d’abord les textes. Rien n’est publié : une personne relit le brouillon. Quand une traduction manque ou a modifié le HTML, aucun brouillon n’est créé et la réponse nomme les identifiants à corriger."
+
+#: includes/translate/class-abilities.php:210
+msgid "A translation for every text."
+msgstr "Une traduction pour chaque texte."
+
+#. translators: %s: error message of the translation service.
+#: includes/translate/class-service.php:163
+#, php-format
+msgid "The translation service gave no translation: %s"
+msgstr "Le service de traduction n’a donné aucune traduction : %s"
+
+#: includes/translate/class-service.php:172
+msgid "The translation service answered, but not with a translation of every text. Try again."
+msgstr "Le service de traduction a répondu, mais sans traduire tous les textes. Réessayez."
+
+#: includes/translate/class-translator.php:114
+msgid "Translate is switched off on this network."
+msgstr "Le module Traduction est désactivé sur ce réseau."
+
+#: includes/translate/class-translator.php:117
+msgid "The translation service shown is no longer the one connected on this site. Nothing was sent: reload the page and try again."
+msgstr "Le service de traduction affiché n’est plus celui qui est connecté à ce site. Rien n’a été envoyé : rechargez la page et réessayez."
+
+#. translators: %s: list of text IDs.
+#: includes/translate/class-translator.php:162
+#, php-format
+msgid "No draft was made. These texts have no translation (the post may have changed since its texts were read): %s"
+msgstr "Aucun brouillon n’a été créé. Ces textes n’ont pas de traduction (la publication a peut-être changé depuis la lecture de ses textes) : %s"
+
+#. translators: %s: list of text IDs.
+#: includes/translate/class-translator.php:166
+#, php-format
+msgid "No draft was made. The translations of these texts do not have the same HTML tags, attributes and shortcodes as the text: %s"
+msgstr "Aucun brouillon n’a été créé. Les traductions de ces textes n’ont pas les mêmes balises HTML, attributs et codes courts que le texte : %s"
+
+#: includes/translate/class-translator.php:272
+msgid "Translate the rest by hand in the media library."
+msgstr "Traduisez le reste à la main dans la médiathèque."
+
+#: includes/translate/class-translator.php:314
+msgid "Some texts have no translation: the post was changed while it was translated. Try again."
+msgstr "Certains textes n’ont pas de traduction : la publication a été modifiée pendant la traduction. Réessayez."
 
 #. translators: %d: number of media items.
 #: build/editor.js:2
@@ -667,96 +796,151 @@ msgctxt "media title and what happened to it"
 msgid "%1$s: %2$s"
 msgstr "%1$s : %2$s"
 
-#: build/editor.js:7 build/editor.js:10
+#: build/editor.js:7 build/editor.js:14
 msgid "(no title)"
 msgstr "(sans titre)"
 
 #. translators: %s: language name.
 #: build/editor.js:8
+msgid "Copied to %s and translated, as a draft to review."
+msgstr "Copié en %s et traduit, comme brouillon à relire."
+
+#. translators: %s: language name.
+#: build/editor.js:9
 msgid "Copied to %s as a draft."
 msgstr "Copié en %s comme brouillon."
 
-#: build/editor.js:8
+#: build/editor.js:9
 msgid "Edit the draft"
 msgstr "Modifier le brouillon"
 
 #. translators: %s: list of term names.
-#: build/editor.js:9
+#: build/editor.js:10
 msgid "New terms there, to translate: %s"
 msgstr "Nouveaux termes créés là-bas, à traduire : %s"
 
 #. translators: %s: list of term names.
-#: build/editor.js:10
+#: build/editor.js:11
 msgid "Terms left out: %s"
 msgstr "Termes laissés de côté : %s"
 
-#: build/editor.js:10
-msgid "Save the post to copy it to other languages."
-msgstr "Enregistrez la publication pour la copier vers d’autres langues."
-
-#: build/editor.js:10
-msgid "No other site in this site’s language group."
-msgstr "Aucun autre site dans le groupe de langues de ce site."
-
-#: build/editor.js:10
-msgid "A translation you may not read."
-msgstr "Une traduction que vous n’avez pas le droit de lire."
-
-#. translators: %s: post status (Draft).
 #: build/editor.js:11
-msgid "(%s)"
-msgstr "(%s)"
+msgid "To translate the copy too, open this page in Chrome or Edge on a computer. You can also ask your own AI app for the translation, if it is connected to this site."
+msgstr "Pour traduire aussi la copie, ouvrez cette page dans Chrome ou Edge sur un ordinateur. Vous pouvez aussi demander la traduction à votre propre application d’IA, si elle est connectée à ce site."
 
-#. translators: %s: language name (Français).
-#: build/editor.js:12
-msgid "Copy to %s"
-msgstr "Copier en %s"
+#: build/editor.js:11
+msgid "Translated by"
+msgstr "Traduction par"
 
-#: build/editor.js:12
-msgid "Images"
-msgstr "Images"
+#: build/editor.js:11
+msgid "This browser"
+msgstr "Ce navigateur"
 
-#: build/editor.js:12
-msgid "Use network items (one file for every language)"
-msgstr "Utiliser les éléments du réseau (un fichier pour toutes les langues)"
+#: build/editor.js:11
+msgid "Free. Simpler translations."
+msgstr "Gratuit. Traductions plus simples."
 
-#: build/editor.js:12
-msgid "Copy the files to each site"
-msgstr "Copier les fichiers sur chaque site"
+#: build/editor.js:11
+msgid "Better translations. The service bills the owner of this site."
+msgstr "Meilleures traductions. Le service les facture à la personne propriétaire de ce site."
 
+#: build/editor.js:11
+msgid "Your browser translates the texts on your computer: free, and they are sent nowhere. Expect simpler translations, and correct each draft before you publish it."
+msgstr "Votre navigateur traduit les textes sur votre ordinateur : c’est gratuit, et ils ne sont envoyés nulle part. Attendez-vous à des traductions plus simples, et corrigez chaque brouillon avant de le publier."
+
+#. translators: %s: name of the translation service.
 #: build/editor.js:12
-msgid "Save your changes first: Copy uses the saved version."
-msgstr "Enregistrez d’abord vos modifications : la copie utilise la version enregistrée."
+msgid "“Copy and translate” sends the texts of this post (title, excerpt, content, alternative texts and captions) to %s. Review each draft before you publish it."
+msgstr "« Copier et traduire » envoie les textes de cette publication (titre, extrait, contenu, textes alternatifs et légendes) à %s. Relisez chaque brouillon avant de le publier."
+
+#. translators: %s: list of language names.
+#: build/editor.js:13
+msgid "This browser cannot translate this post to: %s"
+msgstr "Ce navigateur ne peut pas traduire cette publication en : %s"
+
+#: build/editor.js:13
+msgid "Copy and translate"
+msgstr "Copier et traduire"
+
+#: build/editor.js:13
+msgid "Your browser could not start its translator. Check that the browser is up to date and that the computer has enough free space, then try again."
+msgstr "Votre navigateur n’a pas pu démarrer son outil de traduction. Vérifiez que le navigateur est à jour et que l’ordinateur a assez d’espace libre, puis réessayez."
 
 #. translators: %d: number of drafts.
-#: build/editor.js:13
+#: build/editor.js:14
 msgid "%d draft created."
 msgid_plural "%d drafts created."
 msgstr[0] "%d brouillon créé."
 msgstr[1] "%d brouillons créés."
 
-#: build/editor.js:13
+#: build/editor.js:14
+msgid "Save the post to copy it to other languages."
+msgstr "Enregistrez la publication pour la copier vers d’autres langues."
+
+#: build/editor.js:14
+msgid "No other site in this site’s language group."
+msgstr "Aucun autre site dans le groupe de langues de ce site."
+
+#: build/editor.js:14
+msgid "A translation you may not read."
+msgstr "Une traduction que vous n’avez pas le droit de lire."
+
+#. translators: %s: post status (Draft).
+#: build/editor.js:15
+msgid "(%s)"
+msgstr "(%s)"
+
+#. translators: %s: language name (Français).
+#: build/editor.js:16
+msgid "Copy to %s"
+msgstr "Copier en %s"
+
+#: build/editor.js:16
+msgid "Images"
+msgstr "Images"
+
+#: build/editor.js:16
+msgid "Use network items (one file for every language)"
+msgstr "Utiliser les éléments du réseau (un fichier pour toutes les langues)"
+
+#: build/editor.js:16
+msgid "Copy the files to each site"
+msgstr "Copier les fichiers sur chaque site"
+
+#: build/editor.js:16
+msgid "Save your changes first: Copy uses the saved version."
+msgstr "Enregistrez d’abord vos modifications : la copie utilise la version enregistrée."
+
+#: build/editor.js:16
 msgid "Copy as drafts"
 msgstr "Copier comme brouillons"
+
+#: build/editor.js:16
+msgid "Your browser is downloading the language. It does this only once."
+msgstr "Votre navigateur télécharge la langue. Il ne le fait qu’une fois."
+
+#: build/editor.js:16
+msgid "Translating. This can take a minute or two for a long post."
+msgstr "Traduction en cours. Elle peut prendre une minute ou deux pour une longue publication."
 
 #. translators: %s: what the network setting gives on this site, such as "Language codes".
 #: build/language-item.js:2
 msgid "Network setting (%s)"
 msgstr "Réglage du réseau (%s)"
 
-#: build/language-item.js:2 build/network.js:241
+#: build/language-item.js:2 build/network.js:242
 msgid "Language names, in their own language"
 msgstr "Noms des langues, dans leur propre langue"
 
-#: build/language-item.js:2 build/network.js:241
+#: build/language-item.js:2 build/network.js:242
 msgid "Language codes"
 msgstr "Codes de langue"
 
-#: build/language-item.js:2 build/network.js:241
+#: build/language-item.js:2 build/network.js:242
 msgid "Language codes and names"
 msgstr "Codes et noms de langue"
 
-#: build/language-item.js:2 build/network.js:241
+#: build/language-item.js:2 build/network.js:242
 msgid "Labels from Multisite Language Switcher"
 msgstr "Libellés de Multisite Language Switcher"
 
@@ -776,7 +960,7 @@ msgstr "Liste"
 msgid "Dropdown (the current language opens the others)"
 msgstr "Liste déroulante (la langue actuelle ouvre les autres)"
 
-#: build/language-item.js:2 build/network.js:241
+#: build/language-item.js:2 build/network.js:242
 msgid "Show"
 msgstr "Afficher"
 
@@ -899,7 +1083,7 @@ msgstr "Facultatif : le site de la langue source. Le contenu est généralement
 msgid "To make it the media hub of the group’s sites, turn on “Follow language groups” in <a>Windrose Anchors, Sites</a>."
 msgstr "Pour en faire le hub de médias des sites du groupe, activez « Suivre les groupes de langues » dans <a>Windrose Anchors, Sites</a>."
 
-#: build/network.js:229 build/network.js:236
+#: build/network.js:229 build/network.js:237
 msgid "None"
 msgstr "Aucun"
 
@@ -919,7 +1103,7 @@ msgstr "Annuler"
 msgid "Save anyway"
 msgstr "Enregistrer quand même"
 
-#: build/network.js:229 build/network.js:241
+#: build/network.js:229 build/network.js:242
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -1018,6 +1202,14 @@ msgid "Copy a post to another site of its language group as a linked draft: the 
 msgstr "Copier une publication vers un autre site de son groupe de langues comme brouillon lié : le panneau Langues de l’éditeur et les actions groupées des listes de publications."
 
 #: build/network.js:235
+msgid "Translate"
+msgstr "Traduction"
+
+#: build/network.js:235
+msgid "“Copy and translate” next to Copy: the copy is a draft that is already translated, for a person to review. Needs the Copy module."
+msgstr "« Copier et traduire » à côté de Copier : la copie est un brouillon déjà traduit, à relire par une personne. Nécessite le module Copie."
+
+#: build/network.js:235
 msgid "Site Editor"
 msgstr "Éditeur de site"
 
@@ -1030,206 +1222,247 @@ msgid "Export the languages and translations of the network (JSON and CSV), also
 msgstr "Exporter les langues et les traductions du réseau (JSON et CSV), également avec WP-CLI."
 
 #: build/network.js:235
+msgid "There are three ways to translate. Each person can use the one that suits them:"
+msgstr "Il y a trois façons de traduire. Chaque personne peut utiliser celle qui lui convient :"
+
+#: build/network.js:235
+msgid "In the browser: free."
+msgstr "Dans le navigateur : gratuit."
+
+#: build/network.js:235
+msgid "Nothing to set up, and the texts stay on the person’s computer. The translations are simpler: expect more to correct. Works in the editor, in Chrome or Edge on a computer. The browser downloads each language once."
+msgstr "Rien à configurer, et les textes restent sur l’ordinateur de la personne. Les traductions sont plus simples : attendez-vous à corriger davantage. Fonctionne dans l’éditeur, avec Chrome ou Edge sur un ordinateur. Le navigateur télécharge chaque langue une seule fois."
+
+#: build/network.js:235
+msgid "With an AI service connected in WordPress: paid."
+msgstr "Avec un service d’IA connecté dans WordPress : payant."
+
+#: build/network.js:235
+msgid "Better translations with one click, in the editor and for several posts at once in the post lists. It needs an API key, and the service bills its use, usually apart from a chat subscription. It receives the texts of a post only when someone asks for a translation."
+msgstr "De meilleures traductions en un clic, dans l’éditeur et pour plusieurs publications à la fois dans les listes. Il faut une clé d’API, et le service facture son utilisation, en général en plus d’un abonnement à une application de discussion. Il ne reçoit les textes d’une publication que lorsque quelqu’un demande une traduction."
+
+#. translators: %s: name of the translation service.
+#: build/network.js:236
+msgid "Connected on the main site: %s. Each site uses its own connection, unless the key is set for the whole network in wp-config.php."
+msgstr "Connecté sur le site principal : %s. Chaque site utilise sa propre connexion, sauf si la clé est définie pour tout le réseau dans wp-config.php."
+
+#: build/network.js:236
+msgid "No service that can write text is connected on the main site."
+msgstr "Aucun service capable d’écrire du texte n’est connecté sur le site principal."
+
+#: build/network.js:236
+msgid "Settings, Connectors"
+msgstr "Réglages, Connecteurs"
+
+#: build/network.js:236
+msgid "From your own AI app, such as Claude or ChatGPT: included in your plan there."
+msgstr "Depuis votre propre application d’IA, comme Claude ou ChatGPT : compris dans votre abonnement."
+
+#: build/network.js:236
+msgid "Better translations too, without an API key. You ask for them in the app’s chat, not in WordPress, for example: “Translate the post Spring fields into French.” The app must be connected to the site the post is on, with an MCP plugin such as Easy MCP AI, Novamira or MCP Adapter. Allow it the Windrose Sabir abilities. The company behind the app receives the texts, and not every plan allows such a connection."
+msgstr "De meilleures traductions aussi, sans clé d’API. Vous les demandez dans la discussion de l’application, pas dans WordPress, par exemple : « Traduis l’article Champs de printemps en français. » L’application doit être connectée au site de la publication, avec une extension MCP comme Easy MCP AI, Novamira ou MCP Adapter. Autorisez-y les actions (abilities) de Windrose Sabir. L’entreprise de l’application reçoit les textes, et tous les abonnements ne permettent pas une telle connexion."
+
+#: build/network.js:236
 msgid "Post or term"
 msgstr "Publication ou terme"
 
-#: build/network.js:235
+#: build/network.js:236
 msgid "Site"
 msgstr "Site"
 
-#: build/network.js:235
+#: build/network.js:236
 msgid "Link to"
 msgstr "Lien vers"
 
 #. translators: 1: language name, 2: post or term ID.
-#: build/network.js:236
+#: build/network.js:237
 msgid "%1$s, ID %2$d"
 msgstr "%1$s, ID %2$d"
 
-#: build/network.js:236
+#: build/network.js:237
 msgid "Site of that language"
 msgstr "Site de cette langue"
 
-#: build/network.js:236
+#: build/network.js:237
 msgid "Problem"
 msgstr "Problème"
 
 #. translators: %d: number of links.
-#: build/network.js:237
+#: build/network.js:238
 msgid "%d translation link removed."
 msgid_plural "%d translation links removed."
 msgstr[0] "%d lien de traduction retiré."
 msgstr[1] "%d liens de traduction retirés."
 
 #. translators: %d: number of links.
-#: build/network.js:238
+#: build/network.js:239
 msgid "%d link was kept: it fits its group now."
 msgid_plural "%d links were kept: they fit their group now."
 msgstr[0] "%d lien a été conservé : il correspond désormais à son groupe."
 msgstr[1] "%d liens ont été conservés : ils correspondent désormais à leur groupe."
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Remove link"
 msgstr "Retirer le lien"
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Remove translation links"
 msgstr "Retirer les liens de traduction"
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Links that no longer fit their group"
 msgstr "Liens qui ne correspondent plus à leur groupe"
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Remove all listed links"
 msgstr "Retirer tous les liens listés"
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Multisite Language Switcher links translations by language, not by site. When a site joins, leaves or changes language group, or a post is deleted, some links lead to the wrong page or to nothing. This list shows them; nothing changes until you remove them."
 msgstr "Multisite Language Switcher relie les traductions par langue, pas par site. Quand un site rejoint un groupe de langues, le quitte ou en change, ou quand une publication est supprimée, certains liens mènent à la mauvaise page ou nulle part. Cette liste les affiche ; rien ne change tant que vous ne les retirez pas."
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Only sites in a language group are checked: the links of a site in no group are kept for when it joins one."
 msgstr "Seuls les sites faisant partie d’un groupe de langues sont vérifiés : les liens d’un site sans groupe sont conservés pour le jour où il en rejoindra un."
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Search translation links"
 msgstr "Rechercher des liens de traduction"
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "This network has no language group: there is nothing to check."
 msgstr "Ce réseau n’a aucun groupe de langues : il n’y a rien à vérifier."
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Every translation link fits its language group."
 msgstr "Chaque lien de traduction correspond à son groupe de langues."
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Export"
 msgstr "Exportation"
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "The logbook holds the language groups, each site’s language and every set of translations, with their addresses. Keep it before changing groups or removing links, and take it along when the network moves or its translations are to be linked another way."
 msgstr "Le journal de bord contient les groupes de langues, la langue de chaque site et chaque ensemble de traductions, avec leurs adresses. Conservez-le avant de modifier des groupes ou de retirer des liens, et emportez-le quand le réseau déménage ou que ses traductions doivent être liées autrement."
 
 #. translators: %d: number of sites.
-#: build/network.js:239
+#: build/network.js:240
 msgid "%d site."
 msgid_plural "%d sites."
 msgstr[0] "%d site."
 msgstr[1] "%d sites."
 
 #. translators: %d: number of translation sets.
-#: build/network.js:240
+#: build/network.js:241
 msgid "%d set of translated posts."
 msgid_plural "%d sets of translated posts."
 msgstr[0] "%d ensemble de publications traduites."
 msgstr[1] "%d ensembles de publications traduites."
 
 #. translators: %d: number of translation sets.
-#: build/network.js:241
+#: build/network.js:242
 msgid "%d set of translated terms."
 msgid_plural "%d sets of translated terms."
 msgstr[0] "%d ensemble de termes traduits."
 msgstr[1] "%d ensembles de termes traduits."
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Download the logbook (JSON)"
 msgstr "Télécharger le journal de bord (JSON)"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Download the address table (CSV)"
 msgstr "Télécharger la table des adresses (CSV)"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "The address table has one column per site and one row per set of published translations: a starting point for redirects. With WP-CLI: wp windrose-sabir logbook export --file=logbook.json --csv=addresses.csv"
 msgstr "La table des adresses comporte une colonne par site et une ligne par ensemble de traductions publiées : un point de départ pour les redirections. Avec WP-CLI : wp windrose-sabir logbook export --file=logbook.json --csv=addresses.csv"
 
-#: build/network.js:241
-msgid "Language groups are always on. Each other module can be switched off for the whole network."
-msgstr "Les groupes de langues sont toujours actifs. Chacun des autres modules peut être désactivé pour tout le réseau."
+#: build/network.js:242
+msgid "Language groups are always on. Each other module is switched on or off for the whole network."
+msgstr "Les groupes de langues sont toujours actifs. Chacun des autres modules s’active ou se désactive pour tout le réseau."
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Language display"
 msgstr "Affichage des langues"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Languages in Multisite Language Switcher’s switcher and in the toolbar"
 msgstr "Langues dans le sélecteur de Multisite Language Switcher et dans la barre d’outils"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Applies to the switcher, widget and shortcode of Multisite Language Switcher, and to the language shown after site names in the toolbar, on every site, once the network has a language group, and with the Site Editor module on. Flags stand for countries, not languages: names are clearer for visitors. The Language item block has its own setting below."
 msgstr "S’applique au sélecteur, au widget et au code court de Multisite Language Switcher, ainsi qu’à la langue affichée après le nom des sites dans la barre d’outils, sur chaque site, dès que le réseau a un groupe de langues et que le module Éditeur de site est activé. Les drapeaux représentent des pays, pas des langues : les noms sont plus clairs pour les internautes. Le bloc Élément de langue a son propre réglage ci-dessous."
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Language names (no flags)"
 msgstr "Noms des langues (sans drapeaux)"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Language codes (no flags)"
 msgstr "Codes de langue (sans drapeaux)"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "As set on each site (flags allowed)"
 msgstr "Comme défini sur chaque site (drapeaux autorisés)"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Language item"
 msgstr "Élément de langue"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "The Language item block follows"
 msgstr "Le bloc Élément de langue suit"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "What every Language item block shows unless the block itself sets it (block settings, \"Network setting\")."
 msgstr "Ce que chaque bloc Élément de langue affiche, sauf si le bloc le définit lui-même (réglages du bloc, « Réglage du réseau »)."
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Windrose Sabir settings (below, the same on every site)"
 msgstr "Les réglages de Windrose Sabir (ci-dessous, identiques sur chaque site)"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Multisite Language Switcher settings of each site"
 msgstr "Les réglages Multisite Language Switcher de chaque site"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Each site’s Multisite Language Switcher settings apply: its description of each site as the label (or codes, when the language display above shows codes or the site shows flags only), “Show the current blog”, “Show only links with a translation”, and the text in “Text/HTML before or after each item” as the separator. Flags and the list’s own HTML are left out: they have no place in a menu."
 msgstr "Les réglages Multisite Language Switcher de chaque site s’appliquent : sa description de chaque site comme libellé (ou les codes, quand l’affichage des langues ci-dessus affiche des codes ou que le site n’affiche que des drapeaux), « Afficher un lien vers la langue en cours », « Afficher uniquement les liens ayant une traduction », et le texte de « Texte/HTML avant chaque élément » ou « Texte/HTML après chaque élément » comme séparateur. Les drapeaux et le HTML propre à la liste sont laissés de côté : ils n’ont pas leur place dans un menu."
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Show the current language"
 msgstr "Afficher la langue actuelle"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Hide languages without a translation of the page"
 msgstr "Masquer les langues sans traduction de la page"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Otherwise those languages link to their site’s home page."
 msgstr "Sinon, ces langues renvoient vers la page d’accueil de leur site."
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Separator between languages"
 msgstr "Séparateur entre les langues"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "A short text shown between the languages of a list, such as | or /. Leave empty for none."
 msgstr "Un court texte affiché entre les langues d’une liste, comme | ou /. Laissez vide pour n’en mettre aucun."
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Order"
 msgstr "Ordre"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "The language group’s order, the same on every site"
 msgstr "L’ordre du groupe de langues, identique sur chaque site"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "The current language first"
 msgstr "La langue actuelle en premier"
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Settings saved."
 msgstr "Réglages enregistrés."
 

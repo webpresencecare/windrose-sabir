@@ -79,6 +79,20 @@ final class Links {
 	}
 
 	/**
+	 * Has the current site's next read() of an object ask the database: another request may have written its links
+	 * since this one read them.
+	 *
+	 * @param string $kind post or term.
+	 * @param int    $id   Post or term ID.
+	 * @return void
+	 */
+	public static function forget( string $kind, int $id ): void {
+		wp_cache_delete( self::option_name( $kind, $id ), 'options' );
+		// Names WordPress remembers as "no such option".
+		wp_cache_delete( 'notoptions', 'options' );
+	}
+
+	/**
 	 * Replaces an object's links on its site, through MSLS's option classes (same option, same format, not
 	 * autoloaded); no links deletes the option.
 	 *

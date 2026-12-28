@@ -89,3 +89,22 @@
 .windrose-sabir-modal .windrose-sabir__error {
 	color: #cc1818;
 }
+
+// Under the Translate switch, in line with its text.
+.windrose-sabir .windrose-sabir__ways {
+	max-width: 720px;
+	margin: 0 0 24px 44px;
+
+	p {
+		margin: 0 0 8px;
+	}
+
+	ul {
+		margin: 0 0 0 20px;
+		list-style: disc;
+	}
+
+	li {
+		margin: 0 0 8px;
+	}
+}

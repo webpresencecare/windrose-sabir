@@ -10,7 +10,7 @@
  * | /groups/<id>    | POST, PUT | Changes a group's name, sites and main site                              |
  * | /groups/<id>    | DELETE | Deletes a group (its sites are then in no group)                             |
  * | /groups/preview | POST   | What saving `sites` for group `id` would do to translation links, read only       |
- * | /settings       | GET, POST | Module switches (`modules`), the language display (`display`) and the language item (`language_item`) |
+ * | /settings       | GET, POST | Module switches (`modules`), the language display (`display`) and the language item (`language_item`); GET also says which service can translate (`translate`) |
  * | /links          | GET    | Translation links that no longer fit their group, with names, dry run          |
  * | /links/remove   | POST   | Removes the listed links (`items`: site, kind, id, locale), each checked again  |
  * | /logbook        | GET    | What the logbook export holds (counts) and the download addresses              |
@@ -26,6 +26,7 @@ declare( strict_types=1 );
 
 namespace Windrose\Sabir;
 
+use Windrose\Sabir\Translate\Service;
 use WP_Error;
 use WP_Post;
 use WP_REST_Request;
@@ -399,7 +400,23 @@ final class Rest {
 				'modules'       => Modules::all(),
 				'display'       => Modules::display(),
 				'language_item' => Language_Item::network(),
+				'translate'     => self::translate_state(),
 			)
+		);
+	}
+
+	/**
+	 * What the Translate switch says: the service connected on the main site, asked again each time, and where to
+	 * connect one.
+	 *
+	 * @return array{service: string, connectors: string}
+	 */
+	private static function translate_state(): array {
+		$main = (int) get_main_site_id();
+		return array(
+			// Core reads the keys of the site the request is for: this route is called from the network admin, on the main site.
+			'service'    => Service::current( true )['name'] ?? '',
+			'connectors' => get_admin_url( $main, 'options-connectors.php' ),
 		);
 	}
 

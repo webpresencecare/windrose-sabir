@@ -5,7 +5,7 @@
  *
  * | Network option             | Value                                                                    |
  * |----------------------------|--------------------------------------------------------------------------|
- * | `windrose_sabir_modules`   | `{ copy: bool, site_editor: bool, logbook: bool }`, every module on by default |
+ * | `windrose_sabir_modules`   | `{ copy: bool, translate: bool, site_editor: bool, logbook: bool }`: on by default, except `translate` |
  * | `windrose_sabir_display`   | `names` (default), `codes` or `flags`: how Multisite Language Switcher's own switcher and the toolbar show languages |
  *
  * The language display only applies once the network has a language group, like everything else in Windrose Sabir:
@@ -31,7 +31,10 @@ final class Modules {
 	public const DISPLAY_OPTION = 'windrose_sabir_display';
 
 	/** Modules with a switch, in screen order. */
-	public const MODULES = array( 'copy', 'site_editor', 'logbook' );
+	public const MODULES = array( 'copy', 'translate', 'site_editor', 'logbook' );
+
+	/** Modules that are off until someone switches them on: Translate sends texts to another service. */
+	private const OFF_BY_DEFAULT = array( 'translate' );
 
 	/** Language display values. */
 	public const DISPLAYS = array( 'names', 'codes', 'flags' );
@@ -46,7 +49,7 @@ final class Modules {
 		$stored = is_array( $stored ) ? $stored : array();
 		$result = array();
 		foreach ( self::MODULES as $module ) {
-			$result[ $module ] = ! array_key_exists( $module, $stored ) || (bool) $stored[ $module ];
+			$result[ $module ] = array_key_exists( $module, $stored ) ? (bool) $stored[ $module ] : ! in_array( $module, self::OFF_BY_DEFAULT, true );
 		}
 		return $result;
 	}
@@ -54,7 +57,7 @@ final class Modules {
 	/**
 	 * Whether a module is on.
 	 *
-	 * @param string $module copy, site_editor or logbook.
+	 * @param string $module copy, translate, site_editor or logbook.
 	 * @return bool
 	 */
 	public static function on( string $module ): bool {

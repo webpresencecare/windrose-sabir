@@ -42,6 +42,14 @@ final class Job {
 	public Media $media;
 
 	/**
+	 * Translated fields of the post ("Copy and translate"), used in the place of the source's: `post_title`,
+	 * `post_content`, `post_excerpt`, `footnotes`. Empty for a plain copy.
+	 *
+	 * @var array<string, string>
+	 */
+	public array $texts = array();
+
+	/**
 	 * What happened, for the person who copies: terms and other notes (images are in $media).
 	 *
 	 * @var array{terms: list<array{name: string, taxonomy: string, how: string}>, notes: list<string>}

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T14:02:15+01:00\n"
-"Project-Id-Version: Windrose Sabir - Languages 0.5.6\n"
+"POT-Creation-Date: 2026-12-28T09:56:28+01:00\n"
+"Project-Id-Version: Windrose Sabir - Languages 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/webpresencecare/windrose-sabir/issues\n"
 "X-Domain: windrose-sabir\n"
 "X-Generator: WP-CLI 3.1.0-alpha-909b036\n"
@@ -101,12 +101,13 @@ msgstr ""
 #: includes/class-admin.php:171
 #: includes/class-health.php:172
 #: build/network.js:231
-#: build/network.js:238
+#: build/network.js:239
 msgid "Language groups"
 msgstr ""
 
 #: includes/class-admin.php:71
-#: includes/class-plugin.php:101
+#: includes/class-plugin.php:106
+#: includes/translate/class-abilities.php:72
 msgid "Windrose Sabir"
 msgstr ""
 
@@ -124,7 +125,7 @@ msgstr ""
 
 #: includes/class-admin.php:76
 #: includes/class-admin.php:98
-#: build/network.js:241
+#: build/network.js:242
 msgid "Modules"
 msgstr ""
 
@@ -137,7 +138,7 @@ msgid "This screen needs JavaScript."
 msgstr ""
 
 #: includes/class-cli.php:50
-#: includes/class-rest.php:555
+#: includes/class-rest.php:572
 msgid "The Logbook module is switched off."
 msgstr ""
 
@@ -276,7 +277,7 @@ msgstr ""
 #: includes/class-health.php:178
 #: includes/class-language-item.php:495
 #: includes/class-language-item.php:498
-#: build/editor.js:10
+#: build/editor.js:14
 #: build/language-item.js:2
 msgid "Languages"
 msgstr ""
@@ -347,18 +348,18 @@ msgstr ""
 msgid "Language: %s"
 msgstr ""
 
-#: includes/class-links.php:392
+#: includes/class-links.php:406
 msgid "this language group"
 msgstr ""
 
 #. translators: %s: group name.
-#: includes/class-links.php:394
+#: includes/class-links.php:408
 #, php-format
 msgid "“%s”"
 msgstr ""
 
 #. translators: 1: site name and address, 2: number of links, 3: language name, 4: group name, 5: site name and address.
-#: includes/class-links.php:412
+#: includes/class-links.php:426
 #, php-format
 msgid "%1$s has %2$d translation link to %3$s. In %4$s, %3$s is %5$s: the link will point to that site."
 msgid_plural "%1$s has %2$d translation links to %3$s. In %4$s, %3$s is %5$s: the links will point to that site."
@@ -366,7 +367,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: site name and address, 2: number of links, 3: language name, 4: group name.
-#: includes/class-links.php:426
+#: includes/class-links.php:440
 #, php-format
 msgid "%1$s has %2$d translation link to %3$s. No site of %4$s uses %3$s, so the link will lead nowhere."
 msgid_plural "%1$s has %2$d translation links to %3$s. No site of %4$s uses %3$s, so the links will lead nowhere."
@@ -374,7 +375,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: site name and address, 2: number of links.
-#: includes/class-links.php:445
+#: includes/class-links.php:459
 #, php-format
 msgid "%1$s leaves the group: its %2$d translation link is kept, but not shown while the site is in no language group."
 msgid_plural "%1$s leaves the group: its %2$d translation links are kept, but not shown while the site is in no language group."
@@ -445,59 +446,77 @@ msgstr ""
 msgid "This site is in the language group “%1$s”. Its translations can be on: %2$s."
 msgstr ""
 
-#: includes/class-plugin.php:76
+#: includes/class-plugin.php:78
 msgid "Windrose Sabir works on a multisite network only. It does nothing on this single site."
 msgstr ""
 
-#: includes/class-plugin.php:88
+#: includes/class-plugin.php:90
 msgid "Windrose Sabir needs Multisite Language Switcher: language groups have no effect until it is active."
 msgstr ""
 
-#: includes/class-plugin.php:100
-msgid "Windrose Sabir collects nothing about visitors, sets no cookies and contacts no other service. It chooses which sites of this network are linked as translations of each other, and copies content between them when an editor asks for it."
+#: includes/class-plugin.php:102
+msgid "Windrose Sabir collects nothing about visitors and sets no cookies. It chooses which sites of this network are linked as translations of each other, and copies content between them when an editor asks for it."
 msgstr ""
 
-#: includes/class-rest.php:469
+#: includes/class-plugin.php:104
+msgid "When an editor has a post translated, its texts (title, excerpt, content, footnotes, and the alternative texts and captions of its images) are translated in the editor’s own browser, which sends them nowhere, or by an AI service: the one connected to this site, or the editor’s own AI app. Nothing is sent otherwise, and nothing about visitors, unless a post itself names them. Name the AI services you use here, with a link to their privacy policies, or remove this paragraph when only the browser translates."
+msgstr ""
+
+#: includes/class-rest.php:486
 msgid "No site of the group uses this language"
 msgstr ""
 
-#: includes/class-rest.php:470
+#: includes/class-rest.php:487
 msgid "The post or term no longer exists there"
 msgstr ""
 
-#: includes/class-rest.php:471
+#: includes/class-rest.php:488
 msgid "It does not link back: it belongs to another translation"
 msgstr ""
 
-#: includes/class-rest.php:472
+#: includes/class-rest.php:489
 msgid "It names the site’s own language"
 msgstr ""
 
-#: includes/class-rest.php:473
+#: includes/class-rest.php:490
 msgid "Not a language and an ID"
 msgstr ""
 
 #. translators: %d: post or term ID.
-#: includes/class-rest.php:486
+#: includes/class-rest.php:503
 #, php-format
 msgid "(no title, ID %d)"
 msgstr ""
 
 #. translators: %s: language name (Français).
-#: includes/copy/class-bulk.php:70
+#: includes/copy/class-bulk.php:79
 #, php-format
 msgid "Copy to %s as drafts"
 msgstr ""
 
+#. translators: 1: language name (Français), 2: name of the translation service.
+#: includes/copy/class-bulk.php:90
+#, php-format
+msgid "Copy to %1$s as drafts, translated by %2$s"
+msgstr ""
+
 #. translators: 1: post title, 2: error message.
-#: includes/copy/class-bulk.php:117
+#: includes/copy/class-bulk.php:180
 #, php-format
 msgctxt "post title and error message"
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: 1: number of posts, 2: site name and address.
-#: includes/copy/class-bulk.php:165
+#: includes/copy/class-bulk.php:216
+#, php-format
+msgid "%1$d post copied to %2$s and translated, as a draft to review."
+msgid_plural "%1$d posts copied to %2$s and translated, as drafts to review."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of posts, 2: site name and address.
+#: includes/copy/class-bulk.php:223
 #, php-format
 msgid "%1$d post copied to %2$s as a draft."
 msgid_plural "%1$d posts copied to %2$s as drafts."
@@ -505,7 +524,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of posts.
-#: includes/copy/class-bulk.php:173
+#: includes/copy/class-bulk.php:231
 #, php-format
 msgid "%d post already has a translation there and was not copied."
 msgid_plural "%d posts already have a translation there and were not copied."
@@ -513,139 +532,249 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of posts.
-#: includes/copy/class-bulk.php:180
+#: includes/copy/class-bulk.php:238
 #, php-format
-msgid "%d post could not be copied:"
-msgid_plural "%d posts could not be copied:"
+msgid "%d post could not be copied."
+msgid_plural "%d posts could not be copied."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of posts not copied yet, 2: number of posts copied per run.
-#: includes/copy/class-bulk.php:187
+#: includes/copy/class-bulk.php:245
 #, php-format
 msgid "%1$d more post was selected: posts are copied %2$d at a time, so run the action again (posts already copied are skipped)."
 msgid_plural "%1$d more posts were selected: posts are copied %2$d at a time, so run the action again (posts already copied are skipped)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/copy/class-copier.php:70
-#: includes/copy/class-editor.php:96
+#: includes/copy/class-copier.php:75
+#: includes/copy/class-editor.php:128
 msgid "Copy is switched off on this network."
 msgstr ""
 
-#: includes/copy/class-copier.php:75
+#: includes/copy/class-copier.php:80
 msgid "This site is in no language group."
 msgstr ""
 
-#: includes/copy/class-copier.php:78
+#: includes/copy/class-copier.php:83
 msgid "This site is not in the language group of this site."
 msgstr ""
 
-#: includes/copy/class-copier.php:82
+#: includes/copy/class-copier.php:87
 msgid "This site is archived or deleted."
 msgstr ""
 
-#: includes/copy/class-copier.php:85
+#: includes/copy/class-copier.php:90
 msgid "This content type is not copied to other languages on this site."
 msgstr ""
 
-#: includes/copy/class-copier.php:88
+#: includes/copy/class-copier.php:93
 msgid "You may not read this post."
 msgstr ""
 
-#: includes/copy/class-copier.php:93
+#: includes/copy/class-copier.php:98
 msgid "This post is protected by a password. Only people who may edit it can copy it."
 msgstr ""
 
-#: includes/copy/class-copier.php:97
+#: includes/copy/class-copier.php:102
 msgid "You may not create this kind of content on that site."
 msgstr ""
 
-#: includes/copy/class-copier.php:103
+#: includes/copy/class-copier.php:108
 msgid "This post already has a translation on that site."
 msgstr ""
 
-#: includes/copy/class-copier.php:188
+#: includes/copy/class-copier.php:230
 msgid "This post does not exist."
 msgstr ""
 
 #. translators: %s: error message.
-#: includes/copy/class-copier.php:263
+#: includes/copy/class-copier.php:342
 #, php-format
 msgid "The copy failed and was undone: %s"
 msgstr ""
 
-#: includes/copy/class-media.php:635
+#: includes/copy/class-copier.php:350
+msgid "The post is translated, but not all alternative texts and captions in the media library."
+msgstr ""
+
+#. translators: %d: number of texts.
+#: includes/copy/class-copier.php:379
+#, php-format
+msgid "%d text stayed in the source language: its translation did not keep the links or formatting."
+msgid_plural "%d texts stayed in the source language: their translations did not keep the links or formatting."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/copy/class-editor.php:188
+msgid "Translations are for one site, and not together with a service."
+msgstr ""
+
+#: includes/copy/class-media.php:647
 msgid "The media hub’s own item."
 msgstr ""
 
 #. translators: %s: media hub site name and address.
-#: includes/copy/class-media.php:638
+#: includes/copy/class-media.php:650
 #, php-format
 msgid "Network item from %s."
 msgstr ""
 
 #. translators: %s: media hub site name and address.
-#: includes/copy/class-media.php:641
+#: includes/copy/class-media.php:653
 #, php-format
 msgid "Shared with the network on %s, then added as a network item."
 msgstr ""
 
-#: includes/copy/class-media.php:644
+#: includes/copy/class-media.php:656
 msgid "An earlier copy of the same file is used."
 msgstr ""
 
-#: includes/copy/class-media.php:645
+#: includes/copy/class-media.php:657
 msgid "Copied as a file, as chosen."
 msgstr ""
 
-#: includes/copy/class-media.php:646
-#: includes/copy/class-media.php:654
+#: includes/copy/class-media.php:658
+#: includes/copy/class-media.php:666
 msgid "Copied as a file."
 msgstr ""
 
-#: includes/copy/class-media.php:647
+#: includes/copy/class-media.php:659
 msgid "Copied as a file: this site does not use network media."
 msgstr ""
 
-#: includes/copy/class-media.php:648
+#: includes/copy/class-media.php:660
 msgid "Copied as a file: it is not an item of this site’s media hub."
 msgstr ""
 
-#: includes/copy/class-media.php:649
+#: includes/copy/class-media.php:661
 msgid "Copied as a file: it is attached to a post that is not published on the media hub, and no network item could be made of it."
 msgstr ""
 
-#: includes/copy/class-media.php:650
+#: includes/copy/class-media.php:662
 msgid "Copied as a file: it is not shared with the network, and you may not share it."
 msgstr ""
 
 #. translators: %s: error message.
-#: includes/copy/class-media.php:652
+#: includes/copy/class-media.php:664
 #, php-format
 msgid "Copied as a file: the network item could not be added (%s)."
 msgstr ""
 
-#: includes/copy/class-media.php:657
+#: includes/copy/class-media.php:669
 msgid "Not copied: you may not upload files on this site. The content keeps the file’s address on the other site."
 msgstr ""
 
-#: includes/copy/class-media.php:658
+#: includes/copy/class-media.php:670
 msgid "Not copied: you may not read this media item on its site. The content keeps the file’s address."
 msgstr ""
 
-#: includes/copy/class-media.php:659
+#: includes/copy/class-media.php:671
 msgid "Not copied: its file was not found. The content keeps the file’s address."
 msgstr ""
 
-#: includes/copy/class-media.php:660
+#: includes/copy/class-media.php:672
 msgid "Not copied: this media item no longer exists. The content keeps the file’s address."
 msgstr ""
 
 #. translators: %s: error message.
-#: includes/copy/class-media.php:662
+#: includes/copy/class-media.php:674
 #, php-format
 msgid "Not copied (%s). The content keeps the file’s address."
+msgstr ""
+
+#: includes/translate/class-abilities.php:73
+msgid "Translate posts to the other languages of the network."
+msgstr ""
+
+#: includes/translate/class-abilities.php:91
+msgid "Post ID on this site."
+msgstr ""
+
+#: includes/translate/class-abilities.php:96
+msgid "Language to translate to (WordPress locale)."
+msgstr ""
+
+#: includes/translate/class-abilities.php:102
+msgid "Images: “network” uses network items where possible, “copy” copies the files. The same value for reading the texts and for creating the draft."
+msgstr ""
+
+#: includes/translate/class-abilities.php:108
+msgid "Find posts and their translations"
+msgstr ""
+
+#: includes/translate/class-abilities.php:109
+msgid "Lists posts and pages of this site, newest first, with the languages they are translated to. Search by words in the title or content, or list the posts without a translation in one language: after creating drafts, read page 1 of that list again, since it has moved up."
+msgstr ""
+
+#: includes/translate/class-abilities.php:119
+msgid "Words to look for."
+msgstr ""
+
+#: includes/translate/class-abilities.php:121
+msgid "Only posts without a translation in this language (WordPress locale)."
+msgstr ""
+
+#: includes/translate/class-abilities.php:135
+msgid "The languages this site can be translated to: locale and name."
+msgstr ""
+
+#: includes/translate/class-abilities.php:151
+msgid "Read the texts of a post to translate"
+msgstr ""
+
+#: includes/translate/class-abilities.php:152
+msgid "Gives every text of a post that needs a translation, each with an ID, and the rules for translating them. Translate them yourself, then create the draft with a translation for every ID. When “next” is not 0, read again with that offset: all texts are needed before the draft can be created."
+msgstr ""
+
+#: includes/translate/class-abilities.php:197
+msgid "Create a translated draft"
+msgstr ""
+
+#: includes/translate/class-abilities.php:198
+msgid "Copies a post to the site of another language as a draft with your translations, linked as its translation, with its blocks, images and categories. Read the texts first. Nothing is published: a person reviews the draft. When a translation is missing or changed the HTML, no draft is made and the answer names the IDs to correct."
+msgstr ""
+
+#: includes/translate/class-abilities.php:210
+msgid "A translation for every text."
+msgstr ""
+
+#. translators: %s: error message of the translation service.
+#: includes/translate/class-service.php:163
+#, php-format
+msgid "The translation service gave no translation: %s"
+msgstr ""
+
+#: includes/translate/class-service.php:172
+msgid "The translation service answered, but not with a translation of every text. Try again."
+msgstr ""
+
+#: includes/translate/class-translator.php:114
+msgid "Translate is switched off on this network."
+msgstr ""
+
+#: includes/translate/class-translator.php:117
+msgid "The translation service shown is no longer the one connected on this site. Nothing was sent: reload the page and try again."
+msgstr ""
+
+#. translators: %s: list of text IDs.
+#: includes/translate/class-translator.php:162
+#, php-format
+msgid "No draft was made. These texts have no translation (the post may have changed since its texts were read): %s"
+msgstr ""
+
+#. translators: %s: list of text IDs.
+#: includes/translate/class-translator.php:166
+#, php-format
+msgid "No draft was made. The translations of these texts do not have the same HTML tags, attributes and shortcodes as the text: %s"
+msgstr ""
+
+#: includes/translate/class-translator.php:272
+msgid "Translate the rest by hand in the media library."
+msgstr ""
+
+#: includes/translate/class-translator.php:314
+msgid "Some texts have no translation: the post was changed while it was translated. Try again."
 msgstr ""
 
 #. translators: %d: number of media items.
@@ -695,82 +824,140 @@ msgid "%1$s: %2$s"
 msgstr ""
 
 #: build/editor.js:7
-#: build/editor.js:10
+#: build/editor.js:14
 msgid "(no title)"
 msgstr ""
 
 #. translators: %s: language name.
 #: build/editor.js:8
 #, js-format
+msgid "Copied to %s and translated, as a draft to review."
+msgstr ""
+
+#. translators: %s: language name.
+#: build/editor.js:9
+#, js-format
 msgid "Copied to %s as a draft."
 msgstr ""
 
-#: build/editor.js:8
+#: build/editor.js:9
 msgid "Edit the draft"
 msgstr ""
 
 #. translators: %s: list of term names.
-#: build/editor.js:9
+#: build/editor.js:10
 #, js-format
 msgid "New terms there, to translate: %s"
 msgstr ""
 
 #. translators: %s: list of term names.
-#: build/editor.js:10
+#: build/editor.js:11
 #, js-format
 msgid "Terms left out: %s"
 msgstr ""
 
-#: build/editor.js:10
-msgid "Save the post to copy it to other languages."
-msgstr ""
-
-#: build/editor.js:10
-msgid "No other site in this site’s language group."
-msgstr ""
-
-#: build/editor.js:10
-msgid "A translation you may not read."
-msgstr ""
-
-#. translators: %s: post status (Draft).
 #: build/editor.js:11
-#, js-format
-msgid "(%s)"
+msgid "To translate the copy too, open this page in Chrome or Edge on a computer. You can also ask your own AI app for the translation, if it is connected to this site."
 msgstr ""
 
-#. translators: %s: language name (Français).
+#: build/editor.js:11
+msgid "Translated by"
+msgstr ""
+
+#: build/editor.js:11
+msgid "This browser"
+msgstr ""
+
+#: build/editor.js:11
+msgid "Free. Simpler translations."
+msgstr ""
+
+#: build/editor.js:11
+msgid "Better translations. The service bills the owner of this site."
+msgstr ""
+
+#: build/editor.js:11
+msgid "Your browser translates the texts on your computer: free, and they are sent nowhere. Expect simpler translations, and correct each draft before you publish it."
+msgstr ""
+
+#. translators: %s: name of the translation service.
 #: build/editor.js:12
 #, js-format
-msgid "Copy to %s"
+msgid "“Copy and translate” sends the texts of this post (title, excerpt, content, alternative texts and captions) to %s. Review each draft before you publish it."
 msgstr ""
 
-#: build/editor.js:12
-msgid "Images"
+#. translators: %s: list of language names.
+#: build/editor.js:13
+#, js-format
+msgid "This browser cannot translate this post to: %s"
 msgstr ""
 
-#: build/editor.js:12
-msgid "Use network items (one file for every language)"
+#: build/editor.js:13
+msgid "Copy and translate"
 msgstr ""
 
-#: build/editor.js:12
-msgid "Copy the files to each site"
-msgstr ""
-
-#: build/editor.js:12
-msgid "Save your changes first: Copy uses the saved version."
+#: build/editor.js:13
+msgid "Your browser could not start its translator. Check that the browser is up to date and that the computer has enough free space, then try again."
 msgstr ""
 
 #. translators: %d: number of drafts.
-#: build/editor.js:13
+#: build/editor.js:14
 #, js-format
 msgid "%d draft created."
 msgid_plural "%d drafts created."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/editor.js:13
+#: build/editor.js:14
+msgid "Save the post to copy it to other languages."
+msgstr ""
+
+#: build/editor.js:14
+msgid "No other site in this site’s language group."
+msgstr ""
+
+#: build/editor.js:14
+msgid "A translation you may not read."
+msgstr ""
+
+#. translators: %s: post status (Draft).
+#: build/editor.js:15
+#, js-format
+msgid "(%s)"
+msgstr ""
+
+#. translators: %s: language name (Français).
+#: build/editor.js:16
+#, js-format
+msgid "Copy to %s"
+msgstr ""
+
+#: build/editor.js:16
+msgid "Images"
+msgstr ""
+
+#: build/editor.js:16
+msgid "Use network items (one file for every language)"
+msgstr ""
+
+#: build/editor.js:16
+msgid "Copy the files to each site"
+msgstr ""
+
+#: build/editor.js:16
+msgid "Save your changes first: Copy uses the saved version."
+msgstr ""
+
+#: build/editor.js:16
 msgid "Copy as drafts"
+msgstr ""
+
+#: build/editor.js:16
+msgid "Your browser is downloading the language. It does this only once."
+msgstr ""
+
+#: build/editor.js:16
+msgid "Translating. This can take a minute or two for a long post."
 msgstr ""
 
 #. translators: %s: what the network setting gives on this site, such as "Language codes".
@@ -780,22 +967,22 @@ msgid "Network setting (%s)"
 msgstr ""
 
 #: build/language-item.js:2
-#: build/network.js:241
+#: build/network.js:242
 msgid "Language names, in their own language"
 msgstr ""
 
 #: build/language-item.js:2
-#: build/network.js:241
+#: build/network.js:242
 msgid "Language codes"
 msgstr ""
 
 #: build/language-item.js:2
-#: build/network.js:241
+#: build/network.js:242
 msgid "Language codes and names"
 msgstr ""
 
 #: build/language-item.js:2
-#: build/network.js:241
+#: build/network.js:242
 msgid "Labels from Multisite Language Switcher"
 msgstr ""
 
@@ -816,7 +1003,7 @@ msgid "Dropdown (the current language opens the others)"
 msgstr ""
 
 #: build/language-item.js:2
-#: build/network.js:241
+#: build/network.js:242
 msgid "Show"
 msgstr ""
 
@@ -945,7 +1132,7 @@ msgid "To make it the media hub of the group’s sites, turn on “Follow langua
 msgstr ""
 
 #: build/network.js:229
-#: build/network.js:236
+#: build/network.js:237
 msgid "None"
 msgstr ""
 
@@ -968,7 +1155,7 @@ msgid "Save anyway"
 msgstr ""
 
 #: build/network.js:229
-#: build/network.js:241
+#: build/network.js:242
 msgid "Save"
 msgstr ""
 
@@ -1073,6 +1260,14 @@ msgid "Copy a post to another site of its language group as a linked draft: the 
 msgstr ""
 
 #: build/network.js:235
+msgid "Translate"
+msgstr ""
+
+#: build/network.js:235
+msgid "“Copy and translate” next to Copy: the copy is a draft that is already translated, for a person to review. Needs the Copy module."
+msgstr ""
+
+#: build/network.js:235
 msgid "Site Editor"
 msgstr ""
 
@@ -1085,33 +1280,75 @@ msgid "Export the languages and translations of the network (JSON and CSV), also
 msgstr ""
 
 #: build/network.js:235
+msgid "There are three ways to translate. Each person can use the one that suits them:"
+msgstr ""
+
+#: build/network.js:235
+msgid "In the browser: free."
+msgstr ""
+
+#: build/network.js:235
+msgid "Nothing to set up, and the texts stay on the person’s computer. The translations are simpler: expect more to correct. Works in the editor, in Chrome or Edge on a computer. The browser downloads each language once."
+msgstr ""
+
+#: build/network.js:235
+msgid "With an AI service connected in WordPress: paid."
+msgstr ""
+
+#: build/network.js:235
+msgid "Better translations with one click, in the editor and for several posts at once in the post lists. It needs an API key, and the service bills its use, usually apart from a chat subscription. It receives the texts of a post only when someone asks for a translation."
+msgstr ""
+
+#. translators: %s: name of the translation service.
+#: build/network.js:236
+#, js-format
+msgid "Connected on the main site: %s. Each site uses its own connection, unless the key is set for the whole network in wp-config.php."
+msgstr ""
+
+#: build/network.js:236
+msgid "No service that can write text is connected on the main site."
+msgstr ""
+
+#: build/network.js:236
+msgid "Settings, Connectors"
+msgstr ""
+
+#: build/network.js:236
+msgid "From your own AI app, such as Claude or ChatGPT: included in your plan there."
+msgstr ""
+
+#: build/network.js:236
+msgid "Better translations too, without an API key. You ask for them in the app’s chat, not in WordPress, for example: “Translate the post Spring fields into French.” The app must be connected to the site the post is on, with an MCP plugin such as Easy MCP AI, Novamira or MCP Adapter. Allow it the Windrose Sabir abilities. The company behind the app receives the texts, and not every plan allows such a connection."
+msgstr ""
+
+#: build/network.js:236
 msgid "Post or term"
 msgstr ""
 
-#: build/network.js:235
+#: build/network.js:236
 msgid "Site"
 msgstr ""
 
-#: build/network.js:235
+#: build/network.js:236
 msgid "Link to"
 msgstr ""
 
 #. translators: 1: language name, 2: post or term ID.
-#: build/network.js:236
+#: build/network.js:237
 #, js-format
 msgid "%1$s, ID %2$d"
 msgstr ""
 
-#: build/network.js:236
+#: build/network.js:237
 msgid "Site of that language"
 msgstr ""
 
-#: build/network.js:236
+#: build/network.js:237
 msgid "Problem"
 msgstr ""
 
 #. translators: %d: number of links.
-#: build/network.js:237
+#: build/network.js:238
 #, js-format
 msgid "%d translation link removed."
 msgid_plural "%d translation links removed."
@@ -1119,59 +1356,59 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of links.
-#: build/network.js:238
+#: build/network.js:239
 #, js-format
 msgid "%d link was kept: it fits its group now."
 msgid_plural "%d links were kept: they fit their group now."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Remove link"
 msgstr ""
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Remove translation links"
 msgstr ""
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Links that no longer fit their group"
 msgstr ""
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Remove all listed links"
 msgstr ""
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Multisite Language Switcher links translations by language, not by site. When a site joins, leaves or changes language group, or a post is deleted, some links lead to the wrong page or to nothing. This list shows them; nothing changes until you remove them."
 msgstr ""
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Only sites in a language group are checked: the links of a site in no group are kept for when it joins one."
 msgstr ""
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Search translation links"
 msgstr ""
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "This network has no language group: there is nothing to check."
 msgstr ""
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Every translation link fits its language group."
 msgstr ""
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "Export"
 msgstr ""
 
-#: build/network.js:238
+#: build/network.js:239
 msgid "The logbook holds the language groups, each site’s language and every set of translations, with their addresses. Keep it before changing groups or removing links, and take it along when the network moves or its translations are to be linked another way."
 msgstr ""
 
 #. translators: %d: number of sites.
-#: build/network.js:239
+#: build/network.js:240
 #, js-format
 msgid "%d site."
 msgid_plural "%d sites."
@@ -1179,7 +1416,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of translation sets.
-#: build/network.js:240
+#: build/network.js:241
 #, js-format
 msgid "%d set of translated posts."
 msgid_plural "%d sets of translated posts."
@@ -1187,110 +1424,110 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of translation sets.
-#: build/network.js:241
+#: build/network.js:242
 #, js-format
 msgid "%d set of translated terms."
 msgid_plural "%d sets of translated terms."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Download the logbook (JSON)"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Download the address table (CSV)"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "The address table has one column per site and one row per set of published translations: a starting point for redirects. With WP-CLI: wp windrose-sabir logbook export --file=logbook.json --csv=addresses.csv"
 msgstr ""
 
-#: build/network.js:241
-msgid "Language groups are always on. Each other module can be switched off for the whole network."
+#: build/network.js:242
+msgid "Language groups are always on. Each other module is switched on or off for the whole network."
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Language display"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Languages in Multisite Language Switcher’s switcher and in the toolbar"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Applies to the switcher, widget and shortcode of Multisite Language Switcher, and to the language shown after site names in the toolbar, on every site, once the network has a language group, and with the Site Editor module on. Flags stand for countries, not languages: names are clearer for visitors. The Language item block has its own setting below."
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Language names (no flags)"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Language codes (no flags)"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "As set on each site (flags allowed)"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Language item"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "The Language item block follows"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "What every Language item block shows unless the block itself sets it (block settings, \"Network setting\")."
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Windrose Sabir settings (below, the same on every site)"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Multisite Language Switcher settings of each site"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Each site’s Multisite Language Switcher settings apply: its description of each site as the label (or codes, when the language display above shows codes or the site shows flags only), “Show the current blog”, “Show only links with a translation”, and the text in “Text/HTML before or after each item” as the separator. Flags and the list’s own HTML are left out: they have no place in a menu."
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Show the current language"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Hide languages without a translation of the page"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Otherwise those languages link to their site’s home page."
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Separator between languages"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "A short text shown between the languages of a list, such as | or /. Leave empty for none."
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Order"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "The language group’s order, the same on every site"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "The current language first"
 msgstr ""
 
-#: build/network.js:241
+#: build/network.js:242
 msgid "Settings saved."
 msgstr ""
 

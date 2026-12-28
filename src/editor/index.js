@@ -2,14 +2,16 @@
  * Windrose Sabir in the block editor: the Languages panel (Copy). It lists the other sites of the
  * site's language group with the post's translation there, or a box to copy the post there as a linked draft, and
  * says beforehand what happens to its images (network items, sharing, file copies). With Windrose Anchors, the
- * person chooses network items (default) or copies of the files.
+ * person chooses network items (default) or copies of the files. With the Translate module a second button copies and
+ * translates: in the browser (./browser), or by the AI service connected on the site, which the screen names. When both
+ * can, the person chooses, and the choice is remembered.
  */
 import { registerPlugin } from '@wordpress/plugins';
 import {
 	PluginDocumentSettingPanel,
 	store as editorStore,
 } from '@wordpress/editor';
-import { useSelect } from '@wordpress/data';
+import { useDispatch, useSelect } from '@wordpress/data';
 import { useCallback, useEffect, useRef, useState } from '@wordpress/element';
 import {
 	Button,
@@ -22,7 +24,15 @@ import {
 import { __, _n, _x, sprintf } from '@wordpress/i18n';
 import { speak } from '@wordpress/a11y';
 import apiFetch from '@wordpress/api-fetch';
+import { addQueryArgs } from '@wordpress/url';
+import { store as preferencesStore } from '@wordpress/preferences';
 
+import {
+	createTranslator,
+	findPair,
+	hasTranslator,
+	translateTexts,
+} from './browser';
 import './editor.scss';
 
 const data = window.windroseSabirEditor || {};
@@ -151,11 +161,20 @@ function Result( { result, targets } ) {
 	return (
 		<Notice status="success" isDismissible={ false }>
 			<p>
-				{ sprintf(
-					/* translators: %s: language name. */
-					__( 'Copied to %s as a draft.', 'windrose-sabir' ),
-					language
-				) }{ ' ' }
+				{ result.translated
+					? sprintf(
+							/* translators: %s: language name. */
+							__(
+								'Copied to %s and translated, as a draft to review.',
+								'windrose-sabir'
+							),
+							language
+						)
+					: sprintf(
+							/* translators: %s: language name. */
+							__( 'Copied to %s as a draft.', 'windrose-sabir' ),
+							language
+						) }{ ' ' }
 				{ result.edit && (
 					<ExternalLink href={ result.edit }>
 						{ __( 'Edit the draft', 'windrose-sabir' ) }
@@ -194,6 +213,108 @@ function Result( { result, targets } ) {
 	);
 }
 
+/**
+ * Copy and translate: who translates, and the button.
+ *
+ * @param {Object}               props
+ * @param {Object|null}          props.service  The service connected on the site ({ id, name }).
+ * @param {string}               props.by       browser, service, or '' when neither can.
+ * @param {(by: string) => void} props.setBy    Chooses.
+ * @param {string[]}             props.missing  Languages the browser cannot translate to, among the chosen ones.
+ * @param {boolean}              props.isBusy   Translating now.
+ * @param {boolean}              props.disabled Whether the button waits.
+ * @param {() => void}           props.onClick  Copies and translates.
+ */
+function Translate( {
+	service,
+	by,
+	setBy,
+	missing,
+	isBusy,
+	disabled,
+	onClick,
+} ) {
+	if ( ! by ) {
+		return (
+			<p className="windrose-sabir-languages__translate">
+				{ __(
+					'To translate the copy too, open this page in Chrome or Edge on a computer. You can also ask your own AI app for the translation, if it is connected to this site.',
+					'windrose-sabir'
+				) }
+			</p>
+		);
+	}
+	const inBrowser = 'browser' === by;
+	return (
+		<div className="windrose-sabir-languages__translate">
+			{ service && hasTranslator() && (
+				<RadioControl
+					label={ __( 'Translated by', 'windrose-sabir' ) }
+					selected={ by }
+					options={ [
+						{
+							label: __( 'This browser', 'windrose-sabir' ),
+							description: __(
+								'Free. Simpler translations.',
+								'windrose-sabir'
+							),
+							value: 'browser',
+						},
+						{
+							label: service.name,
+							description: __(
+								'Better translations. The service bills the owner of this site.',
+								'windrose-sabir'
+							),
+							value: 'service',
+						},
+					] }
+					onChange={ setBy }
+					disabled={ isBusy }
+				/>
+			) }
+			<p id="windrose-sabir-translate-hint">
+				{ inBrowser
+					? __(
+							'Your browser translates the texts on your computer: free, and they are sent nowhere. Expect simpler translations, and correct each draft before you publish it.',
+							'windrose-sabir'
+						)
+					: sprintf(
+							/* translators: %s: name of the translation service. */
+							__(
+								'“Copy and translate” sends the texts of this post (title, excerpt, content, alternative texts and captions) to %s. Review each draft before you publish it.',
+								'windrose-sabir'
+							),
+							service.name
+						) }
+			</p>
+			{ inBrowser && missing.length > 0 && (
+				<p>
+					{ sprintf(
+						/* translators: %s: list of language names. */
+						__(
+							'This browser cannot translate this post to: %s',
+							'windrose-sabir'
+						),
+						missing.join( ', ' )
+					) }
+				</p>
+			) }
+			<Button
+				__next40pxDefaultSize
+				variant="secondary"
+				isBusy={ isBusy }
+				disabled={ disabled }
+				accessibleWhenDisabled
+				aria-describedby="windrose-sabir-translate-hint"
+				onClick={ onClick }
+			>
+				{ __( 'Copy and translate', 'windrose-sabir' ) }
+			</Button>
+		</div>
+	);
+}
+
 function LanguagesPanel() {
 	const { postId, isDirty, isSaving, isNew } = useSelect( ( select ) => {
 		const editor = select( editorStore );
@@ -207,9 +328,21 @@ function LanguagesPanel() {
 	}, [] );
 	const [ targets, setTargets ] = useState( null );
 	const [ anchors, setAnchors ] = useState( false );
+	// The language of this site (tag) and the service connected on it, or null when Translate is switched off.
+	const [ translation, setTranslation ] = useState( null );
+	// Per site ID: what to ask the browser's translator for, null when it cannot translate to that language.
+	const [ pairs, setPairs ] = useState( {} );
+	const [ download, setDownload ] = useState( 1 );
+	const preferred = useSelect(
+		( select ) =>
+			select( preferencesStore ).get( 'windrose-sabir', 'translateBy' ),
+		[]
+	);
+	const { set: setPreference } = useDispatch( preferencesStore );
 	const [ images, setImages ] = useState( 'network' );
 	const [ chosen, setChosen ] = useState( [] );
-	const [ busy, setBusy ] = useState( false );
+	// What runs: '', 'copy' or 'translate'.
+	const [ busy, setBusy ] = useState( '' );
 	const [ results, setResults ] = useState( [] );
 	const [ error, setError ] = useState( '' );
 	const wasSaving = useRef( false );
@@ -225,6 +358,7 @@ function LanguagesPanel() {
 			} );
 			setTargets( response.targets );
 			setAnchors( !! response.anchors );
+			setTranslation( response.translate ?? null );
 			setError( '' );
 		} catch ( requestError ) {
 			setTargets( [] );
@@ -244,19 +378,135 @@ function LanguagesPanel() {
 		wasSaving.current = isSaving;
 	}, [ isSaving, load ] );
 
-	const copy = async () => {
-		setBusy( true );
-		setResults( [] );
+	const source = translation?.tag;
+	useEffect( () => {
+		if ( ! source || ! targets || ! hasTranslator() ) {
+			return;
+		}
+		let current = true;
+		Promise.all(
+			targets
+				.filter( ( target ) => target.can )
+				.map( async ( target ) => [
+					target.id,
+					await findPair( source, target.tag ),
+				] )
+		).then(
+			( found ) => current && setPairs( Object.fromEntries( found ) )
+		);
+		return () => {
+			current = false;
+		};
+	}, [ source, targets ] );
+
+	const service = translation?.service ?? null;
+	let by = '';
+	if ( hasTranslator() && ( ! service || 'service' !== preferred ) ) {
+		by = 'browser';
+	} else if ( service ) {
+		by = 'service';
+	}
+
+	/**
+	 * Translates the texts for one site in the browser.
+	 *
+	 * @param {number}          site       Site ID.
+	 * @param {Promise<Object>} translator The browser's translator.
+	 * @return {Promise<Object>} Translations by text ID.
+	 */
+	const translateHere = async ( site, translator ) => {
+		let ready;
 		try {
-			const response = await apiFetch( {
-				path: `${ PATH }/${ postId }`,
-				method: 'POST',
-				data: { sites: chosen, images },
+			ready = await translator;
+		} catch {
+			throw new Error(
+				__(
+					'Your browser could not start its translator. Check that the browser is up to date and that the computer has enough free space, then try again.',
+					'windrose-sabir'
+				)
+			);
+		}
+		try {
+			const { texts } = await apiFetch( {
+				path: addQueryArgs( `${ PATH }/${ postId }/texts`, {
+					site,
+					images,
+				} ),
 			} );
-			setResults( response.results );
-			setTargets( response.targets );
-			setChosen( [] );
-			const done = response.results.filter( ( r ) => r.ok ).length;
+			return await translateTexts( ready, texts );
+		} finally {
+			ready.destroy?.();
+		}
+	};
+
+	/**
+	 * Copies the post to the chosen sites.
+	 *
+	 * @param {string} translate browser or service: who translates the copies; '' for plain copies.
+	 */
+	const copy = async ( translate = '' ) => {
+		setBusy( translate ? 'translate' : 'copy' );
+		setResults( [] );
+		setError( '' );
+		const all = [];
+		// All at once and first of all: the browser allows downloads only right after the click.
+		const translators = {};
+		if ( 'browser' === translate ) {
+			setDownload( 1 );
+			chosen.forEach( ( id ) => {
+				translators[ id ] = createTranslator(
+					pairs[ id ],
+					setDownload
+				);
+				// Its failure is told when its turn comes.
+				translators[ id ].catch( () => {} );
+			} );
+		}
+		try {
+			// One request per language when translating: each takes a while.
+			const runs = translate
+				? chosen.map( ( id ) => [ id ] )
+				: [ chosen ];
+			for ( const sites of runs ) {
+				let translations;
+				if ( 'browser' === translate ) {
+					try {
+						translations = await translateHere(
+							sites[ 0 ],
+							translators[ sites[ 0 ] ]
+						);
+					} catch ( failure ) {
+						// This language only: the others go on.
+						all.push( {
+							ok: false,
+							site: sites[ 0 ],
+							error: failure.message,
+						} );
+						setResults( [ ...all ] );
+						continue;
+					}
+				}
+				const response = await apiFetch( {
+					path: `${ PATH }/${ postId }`,
+					method: 'POST',
+					data: {
+						sites,
+						images,
+						...( 'service' === translate && {
+							translate: service.id,
+						} ),
+						...( translations && { translations } ),
+					},
+				} );
+				all.push( ...response.results );
+				setResults( [ ...all ] );
+				setTargets( response.targets );
+				setTranslation( response.translate ?? null );
+				setChosen( ( ids ) =>
+					ids.filter( ( id ) => ! sites.includes( id ) )
+				);
+			}
+			const done = all.filter( ( r ) => r.ok ).length;
 			speak(
 				sprintf(
 					/* translators: %d: number of drafts. */
@@ -268,13 +518,13 @@ function LanguagesPanel() {
 					),
 					done
 				),
-				done === response.results.length ? 'polite' : 'assertive'
+				done === all.length ? 'polite' : 'assertive'
 			);
 		} catch ( requestError ) {
 			setError( requestError.message );
 			speak( requestError.message, 'assertive' );
 		}
-		setBusy( false );
+		setBusy( '' );
 	};
 
 	const chosenTargets = ( targets ?? [] ).filter( ( target ) =>
@@ -354,7 +604,7 @@ function LanguagesPanel() {
 						) }
 						help={ target.can ? target.name : target.reason }
 						checked={ chosen.includes( target.id ) }
-						disabled={ ! target.can || busy }
+						disabled={ ! target.can || !! busy }
 						onChange={ ( checked ) =>
 							setChosen(
 								checked
@@ -388,7 +638,7 @@ function LanguagesPanel() {
 						},
 					] }
 					onChange={ setImages }
-					disabled={ busy }
+					disabled={ !! busy }
 				/>
 			) }
 			{ chosenTargets.length > 0 &&
@@ -410,16 +660,57 @@ function LanguagesPanel() {
 					<Button
 						__next40pxDefaultSize
 						variant="secondary"
-						isBusy={ busy }
-						disabled={ busy || mustSave || ! chosen.length }
+						isBusy={ 'copy' === busy }
+						disabled={ !! busy || mustSave || ! chosen.length }
 						accessibleWhenDisabled
-						onClick={ copy }
+						onClick={ () => copy() }
 					>
 						{ __( 'Copy as drafts', 'windrose-sabir' ) }
 					</Button>
+					{ translation && (
+						<Translate
+							service={ service }
+							by={ by }
+							setBy={ ( value ) =>
+								setPreference(
+									'windrose-sabir',
+									'translateBy',
+									value
+								)
+							}
+							missing={ chosenTargets
+								.filter(
+									( target ) => null === pairs[ target.id ]
+								)
+								.map( ( target ) => target.language ) }
+							isBusy={ 'translate' === busy }
+							disabled={
+								!! busy ||
+								mustSave ||
+								! chosen.length ||
+								// The browser has not answered yet for every language.
+								( 'browser' === by &&
+									chosen.some( ( id ) => ! pairs[ id ] ) )
+							}
+							onClick={ () => copy( by ) }
+						/>
+					) }
 				</>
 			) }
 			<div aria-live="polite">
+				{ 'translate' === busy && (
+					<p>
+						{ download < 1
+							? __(
+									'Your browser is downloading the language. It does this only once.',
+									'windrose-sabir'
+								)
+							: __(
+									'Translating. This can take a minute or two for a long post.',
+									'windrose-sabir'
+								) }
+					</p>
+				) }
 				{ results.map( ( result ) => (
 					<Result
 						key={ result.site }

@@ -53,10 +53,11 @@ class DisplayTest extends Sabir_TestCase {
 		$this->assertSame( '<span translate="no">FR</span><span class="windrose-language-item__name"> (Français)</span>', (string) $link );
 	}
 
-	public function test_modules_default_on_and_save(): void {
+	public function test_modules_defaults_and_save(): void {
 		$this->assertSame(
 			array(
 				'copy'        => true,
+				'translate'   => false,
 				'site_editor' => true,
 				'logbook'     => true,
 			),

@@ -46,6 +46,8 @@ final class Plugin {
 		Copy\Copier::init();
 		Copy\Editor::init();
 		Copy\Bulk::init();
+		Translate\Service::init();
+		Translate\Abilities::init();
 		Language_Item::init();
 		Display::init();
 		Toolbar::init();
@@ -97,7 +99,10 @@ final class Plugin {
 		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
 			return;
 		}
-		$text = '<p>' . esc_html__( 'Windrose Sabir collects nothing about visitors, sets no cookies and contacts no other service. It chooses which sites of this network are linked as translations of each other, and copies content between them when an editor asks for it.', 'windrose-sabir' ) . '</p>';
+		$text = '<p>' . esc_html__( 'Windrose Sabir collects nothing about visitors and sets no cookies. It chooses which sites of this network are linked as translations of each other, and copies content between them when an editor asks for it.', 'windrose-sabir' ) . '</p>';
+		if ( Modules::on( 'translate' ) ) {
+			$text .= '<p>' . esc_html__( 'When an editor has a post translated, its texts (title, excerpt, content, footnotes, and the alternative texts and captions of its images) are translated in the editor’s own browser, which sends them nowhere, or by an AI service: the one connected to this site, or the editor’s own AI app. Nothing is sent otherwise, and nothing about visitors, unless a post itself names them. Name the AI services you use here, with a link to their privacy policies, or remove this paragraph when only the browser translates.', 'windrose-sabir' ) . '</p>';
+		}
 		wp_add_privacy_policy_content( __( 'Windrose Sabir', 'windrose-sabir' ), wp_kses_post( $text ) );
 	}
 }

@@ -1,7 +1,8 @@
 <?php
 /**
  * Post fields of a copy: title, content (media references moved, Content), excerpt, parent (its translation on the
- * target site, when linked), menu order, comment and ping status, password. Written on the target site with the
+ * target site, when linked), menu order, comment and ping status, password. Title, content and excerpt are the
+ * translated ones when the copy is translated (Job::$texts). Written on the target site with the
  * target site's KSES rules for the person who copies (Job::on_target()).
  *
  * @package Windrose\Sabir
@@ -36,7 +37,7 @@ final class Importer_Fields extends BaseImporter {
 			return $data;
 		}
 		$source  = $job->source;
-		$content = Content::rewrite( $source->post_content, $job->media->map, $job->media->files );
+		$content = Content::rewrite( $job->texts['post_content'] ?? $source->post_content, $job->media->map, $job->media->files );
 
 		$parent = 0;
 		if ( $source->post_parent > 0 ) {
@@ -53,9 +54,9 @@ final class Importer_Fields extends BaseImporter {
 
 		$fields = array(
 			'ID'             => $job->target_id,
-			'post_title'     => $source->post_title,
+			'post_title'     => $job->texts['post_title'] ?? $source->post_title,
 			'post_content'   => $content,
-			'post_excerpt'   => $source->post_excerpt,
+			'post_excerpt'   => $job->texts['post_excerpt'] ?? $source->post_excerpt,
 			'post_parent'    => $parent,
 			'menu_order'     => $source->menu_order,
 			'comment_status' => $source->comment_status,

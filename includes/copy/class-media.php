@@ -79,6 +79,14 @@ final class Media {
 	public array $created = array();
 
 	/**
+	 * Media items this copy added to the target site: file copies and new network items (not the ones that were there
+	 * before). Filled by apply().
+	 *
+	 * @var list<int>
+	 */
+	public array $added = array();
+
+	/**
 	 * The address of the site the request is for (core builds upload URLs from it, also while switched).
 	 *
 	 * @var string
@@ -466,6 +474,9 @@ final class Media {
 				return $this->apply_copy( $plan, 'network-failed' );
 			}
 			$plan['target'] = $result['id'];
+			if ( $result['created'] ) {
+				$this->added[] = $result['id'];
+			}
 			return $plan;
 		}
 		if ( 'copy' === $plan['how'] ) {
@@ -555,6 +566,7 @@ final class Media {
 			return $plan;
 		}
 		$this->created[]                = $id;
+		$this->added[]                  = $id;
 		$plan['target']                 = $id;
 		$this->files[ $plan['source'] ] = $this->file_map( $owner_site, $owner_id, $id );
 		return $plan;

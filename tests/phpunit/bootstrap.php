@@ -76,3 +76,4 @@ tests_add_filter(
 require $windrose_tests_dir . '/includes/bootstrap.php';
 
 require_once __DIR__ . '/includes/class-sabir-testcase.php';
+require_once __DIR__ . '/includes/class-sabir-fake-service.php';

@@ -2,7 +2,7 @@
  * Windrose Sabir network admin, Modules: one switch per module, the language display of Multisite Language
  * Switcher's own switcher, and what the Language item block follows.
  */
-import { useEffect, useState } from '@wordpress/element';
+import { Fragment, useEffect, useState } from '@wordpress/element';
 import {
 	Button,
 	Card,
@@ -14,7 +14,7 @@ import {
 	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 
 import { useNotice } from './notice';
@@ -29,6 +29,14 @@ const MODULES = [
 		label: __( 'Copy', 'windrose-sabir' ),
 		help: __(
 			'Copy a post to another site of its language group as a linked draft: the Languages panel in the editor and bulk actions in the post lists.',
+			'windrose-sabir'
+		),
+	},
+	{
+		id: 'translate',
+		label: __( 'Translate', 'windrose-sabir' ),
+		help: __(
+			'“Copy and translate” next to Copy: the copy is a draft that is already translated, for a person to review. Needs the Copy module.',
 			'windrose-sabir'
 		),
 	},
@@ -49,6 +57,86 @@ const MODULES = [
 		),
 	},
 ];
+
+/**
+ * The three ways to translate, what each costs and needs.
+ *
+ * @param {Object} props
+ * @param {Object} props.state `translate` of the settings route: service (name, '' for none), connectors (address).
+ */
+function TranslateWays( { state } ) {
+	return (
+		<div className="windrose-sabir__ways">
+			<p>
+				{ __(
+					'There are three ways to translate. Each person can use the one that suits them:',
+					'windrose-sabir'
+				) }
+			</p>
+			<ul>
+				<li>
+					<strong>
+						{ __( 'In the browser: free.', 'windrose-sabir' ) }
+					</strong>
+					<p>
+						{ __(
+							'Nothing to set up, and the texts stay on the person’s computer. The translations are simpler: expect more to correct. Works in the editor, in Chrome or Edge on a computer. The browser downloads each language once.',
+							'windrose-sabir'
+						) }
+					</p>
+				</li>
+				<li>
+					<strong>
+						{ __(
+							'With an AI service connected in WordPress: paid.',
+							'windrose-sabir'
+						) }
+					</strong>
+					<p>
+						{ __(
+							'Better translations with one click, in the editor and for several posts at once in the post lists. It needs an API key, and the service bills its use, usually apart from a chat subscription. It receives the texts of a post only when someone asks for a translation.',
+							'windrose-sabir'
+						) }
+					</p>
+					<p>
+						{ state.service
+							? sprintf(
+									/* translators: %s: name of the translation service. */
+									__(
+										'Connected on the main site: %s. Each site uses its own connection, unless the key is set for the whole network in wp-config.php.',
+										'windrose-sabir'
+									),
+									state.service
+								)
+							: __(
+									'No service that can write text is connected on the main site.',
+									'windrose-sabir'
+								) }
+					</p>
+					<p>
+						<a href={ state.connectors }>
+							{ __( 'Settings, Connectors', 'windrose-sabir' ) }
+						</a>
+					</p>
+				</li>
+				<li>
+					<strong>
+						{ __(
+							'From your own AI app, such as Claude or ChatGPT: included in your plan there.',
+							'windrose-sabir'
+						) }
+					</strong>
+					<p>
+						{ __(
+							'Better translations too, without an API key. You ask for them in the app’s chat, not in WordPress, for example: “Translate the post Spring fields into French.” The app must be connected to the site the post is on, with an MCP plugin such as Easy MCP AI, Novamira or MCP Adapter. Allow it the Windrose Sabir abilities. The company behind the app receives the texts, and not every plan allows such a connection.',
+							'windrose-sabir'
+						) }
+					</p>
+				</li>
+			</ul>
+		</div>
+	);
+}
 
 export default function ModulesScreen() {
 	const [ settings, setSettings ] = useState( null );
@@ -106,27 +194,31 @@ export default function ModulesScreen() {
 				<CardBody>
 					<p>
 						{ __(
-							'Language groups are always on. Each other module can be switched off for the whole network.',
+							'Language groups are always on. Each other module is switched on or off for the whole network.',
 							'windrose-sabir'
 						) }
 					</p>
 					{ MODULES.map( ( module ) => (
-						<ToggleControl
-							__nextHasNoMarginBottom
-							key={ module.id }
-							label={ module.label }
-							help={ module.help }
-							checked={ !! settings.modules[ module.id ] }
-							onChange={ ( checked ) =>
-								setSettings( {
-									...settings,
-									modules: {
-										...settings.modules,
-										[ module.id ]: checked,
-									},
-								} )
-							}
-						/>
+						<Fragment key={ module.id }>
+							<ToggleControl
+								__nextHasNoMarginBottom
+								label={ module.label }
+								help={ module.help }
+								checked={ !! settings.modules[ module.id ] }
+								onChange={ ( checked ) =>
+									setSettings( {
+										...settings,
+										modules: {
+											...settings.modules,
+											[ module.id ]: checked,
+										},
+									} )
+								}
+							/>
+							{ 'translate' === module.id && (
+								<TranslateWays state={ settings.translate } />
+							) }
+						</Fragment>
 					) ) }
 				</CardBody>
 			</Card>

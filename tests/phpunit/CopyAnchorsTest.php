@@ -11,7 +11,9 @@ use Windrose\Anchors\Hub;
 use Windrose\Anchors\Proxy;
 use Windrose\Anchors\Settings;
 use Windrose\Sabir\Copy\Copier;
+use Windrose\Sabir\Copy\Job;
 use Windrose\Sabir\Copy\Media;
+use Windrose\Sabir\Modules;
 
 /**
  * @covers \Windrose\Sabir\Copy\Media
@@ -97,6 +99,30 @@ class CopyAnchorsTest extends Sabir_TestCase {
 		$this->assertStringContainsString( '"id":' . $item, $draft->post_content );
 		$this->assertStringContainsString( 'src="' . $src . '"', $draft->post_content, 'The hub file\'s address stays.' );
 		$this->assertContains( self::$fr, Hub::usage( $image ) );
+	}
+
+	public function test_only_new_network_items_get_translated_texts(): void {
+		$this->super_admin();
+		Sabir_Fake_Service::connect();
+		Modules::save( array( 'translate' => true ) );
+		$image = $this->image();
+		Hub::set_shared( $image, true );
+		$alt = static fn( int $item ): string => (string) Job::on_site( self::$fr, static fn() => get_post_meta( $item, '_wp_attachment_image_alt', true ) );
+
+		$first = Copier::copy( $this->post_with( $image ), self::$fr, 'network', 'sabir-test' );
+		$this->draft( $first );
+		$item = $first['images'][0]['target'];
+		$this->assertSame( 'network', $first['images'][0]['how'] );
+		$this->assertSame( 'FR Yellow canola field', $alt( $item ) );
+		$this->assertSame( 'Yellow canola field', get_post_meta( $image, '_wp_attachment_image_alt', true ), 'The hub item stays.' );
+
+		// Someone corrects the text by hand: the next copy leaves it.
+		Job::on_site( self::$fr, static fn() => update_post_meta( $item, '_wp_attachment_image_alt', 'By hand' ) );
+		$second = Copier::copy( $this->post_with( $image ), self::$fr, 'network', 'sabir-test' );
+		$this->draft( $second );
+		$this->assertSame( $item, $second['images'][0]['target'] );
+		$this->assertSame( 'By hand', $alt( $item ) );
+		Sabir_Fake_Service::connect( false );
 	}
 
 	public function test_an_image_not_shared_yet_is_shared_first(): void {

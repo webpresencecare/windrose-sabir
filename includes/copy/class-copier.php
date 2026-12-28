@@ -15,6 +15,9 @@
  *    fields, custom fields, terms, featured image. MSLS's import hooks run as usual.
  * 5. The translation links, written by Windrose Sabir (Links::link()): the new draft joins the source post's set.
  *
+ * Copy and translate (Translate\Translator): the post's texts are translated between steps 1 and 2, those of new media
+ * items after step 5.
+ *
  * If something fails after the draft was made, the draft and the file copies made for it are deleted again; the site
  * that was current before is always restored (also after an add-on's importer that forgets to restore).
  *
@@ -32,8 +35,10 @@ use Throwable;
 use Windrose\Sabir\Groups;
 use Windrose\Sabir\Language_Item;
 use Windrose\Sabir\Links;
+use Windrose\Sabir\Logbook;
 use Windrose\Sabir\Modules;
 use Windrose\Sabir\Site_Settings;
+use Windrose\Sabir\Translate\Translator;
 use WP_Error;
 use WP_Post;
 use WP_Site;
@@ -45,7 +50,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Copies posts to other languages.
  *
- * @phpstan-type Result array{site: int, post: int, title: string, edit: string, images: list<array{source: int, title: string, how: string, reason: string, target: int, text: string}>, terms: list<array{name: string, taxonomy: string, how: string}>, notes: list<string>}
+ * @phpstan-type Result array{site: int, post: int, title: string, edit: string, images: list<array{source: int, title: string, how: string, reason: string, target: int, text: string}>, terms: list<array{name: string, taxonomy: string, how: string}>, notes: list<string>, translated: bool}
  */
 final class Copier {
 
@@ -174,18 +179,72 @@ final class Copier {
 	}
 
 	/**
-	 * Copies a post of the current site to another site of its group, as a linked draft.
+	 * The texts someone else has to translate for a copy to a site: those of the post, and the alternative texts and
+	 * captions of the media items the copy would add there.
 	 *
 	 * @param int    $post_id Post ID on the current site.
 	 * @param int    $target  Target site ID.
-	 * @param string $images  `network`: network items where possible (default); `copy`: copy the files.
+	 * @param string $images  network or copy.
+	 * @return array<array<string>>|WP_Error
+	 * @phpstan-return list<array{id: string, text: string}>|WP_Error
+	 */
+	public static function texts( int $post_id, int $target, string $images = 'network' ): array|WP_Error {
+		$post = get_post( $post_id );
+		if ( ! $post instanceof WP_Post ) {
+			return self::not_found();
+		}
+		$allowed = self::check( $post, $target );
+		if ( $allowed instanceof WP_Error ) {
+			return $allowed;
+		}
+		$start = Translator::start( array(), Groups::locale( get_current_blog_id() ), Groups::locale( $target ) );
+		if ( $start instanceof WP_Error ) {
+			return $start;
+		}
+		$media = new Media( get_current_blog_id(), $target, 0, $images );
+		$texts = array();
+		foreach ( $media->classify( self::media_ids( $post ) ) as $plan ) {
+			// Items this person may not copy are left out, items that are there already keep their texts.
+			if ( 0 === $plan['target'] && in_array( $plan['how'], array( 'network', 'share', 'copy' ), true ) ) {
+				$texts = array_merge(
+					$texts,
+					Job::on_site(
+						$plan['owner_site'],
+						static fn(): array => array(
+							(string) get_post_meta( $plan['owner_id'], '_wp_attachment_image_alt', true ),
+							(string) get_post_field( 'post_excerpt', $plan['owner_id'], 'raw' ),
+						)
+					)
+				);
+			}
+		}
+		return Translator::texts( $post, $texts );
+	}
+
+	/**
+	 * The error for a post that does not exist.
+	 *
+	 * @return WP_Error
+	 */
+	private static function not_found(): WP_Error {
+		return new WP_Error( 'windrose_sabir_copy_not_found', __( 'This post does not exist.', 'windrose-sabir' ), array( 'status' => 404 ) );
+	}
+
+	/**
+	 * Copies a post of the current site to another site of its group, as a linked draft.
+	 *
+	 * @param int                  $post_id Post ID on the current site.
+	 * @param int                  $target  Target site ID.
+	 * @param string               $images  `network`: network items where possible (default); `copy`: copy the files.
+	 * @param string|array<string> $by      '' (default): do not translate; the ID of a service, the one Translator::service() named; or translations made elsewhere, by the ID texts() gave each text.
+	 * @phpstan-param string|array<string, string> $by
 	 * @return array<string, mixed>|WP_Error What was made, with a report.
 	 * @phpstan-return Result|WP_Error
 	 */
-	public static function copy( int $post_id, int $target, string $images = 'network' ): array|WP_Error {
+	public static function copy( int $post_id, int $target, string $images = 'network', string|array $by = '' ): array|WP_Error {
 		$post = get_post( $post_id );
 		if ( ! $post instanceof WP_Post ) {
-			return new WP_Error( 'windrose_sabir_copy_not_found', __( 'This post does not exist.', 'windrose-sabir' ), array( 'status' => 404 ) );
+			return self::not_found();
 		}
 		$allowed = self::check( $post, $target );
 		if ( $allowed instanceof WP_Error ) {
@@ -197,6 +256,25 @@ final class Copier {
 		$target_locale = Groups::locale( $target );
 		$depth         = self::depth();
 
+		$translator = null;
+		$texts      = array();
+		if ( '' !== $by ) {
+			$translator = Translator::start( $by, $source_locale, $target_locale );
+			if ( $translator instanceof WP_Error ) {
+				return $translator;
+			}
+			$texts = $translator->post( $post );
+			if ( $texts instanceof WP_Error ) {
+				return $texts;
+			}
+			// That took a while: someone may have copied the post meanwhile.
+			Links::forget( Links::POST, $post->ID );
+			$allowed = self::check( $post, $target );
+			if ( $allowed instanceof WP_Error ) {
+				return $allowed;
+			}
+		}
+
 		$draft = Job::on_site(
 			$target,
 			static fn() => wp_insert_post(
@@ -204,7 +282,7 @@ final class Copier {
 					array(
 						'post_type'   => $post->post_type,
 						'post_status' => 'draft',
-						'post_title'  => $post->post_title,
+						'post_title'  => $texts['post_title'] ?? $post->post_title,
 						'post_author' => get_current_user_id(),
 					)
 				),
@@ -216,6 +294,7 @@ final class Copier {
 		}
 
 		$job         = new Job( $post, $source, $source_locale, $target, $target_locale, (int) $draft, 'copy' === $images ? 'copy' : 'network' );
+		$job->texts  = $texts;
 		$coordinates = new ImportCoordinates();
 
 		$coordinates->source_blog_id = $source;
@@ -265,15 +344,40 @@ final class Copier {
 			);
 		}//end try
 
+		if ( null !== $translator ) {
+			$media = $translator->media( $job );
+			if ( $media instanceof WP_Error ) {
+				$job->note( __( 'The post is translated, but not all alternative texts and captions in the media library.', 'windrose-sabir' ) . ' ' . $media->get_error_message() );
+			}
+			if ( $translator->kept() > 0 ) {
+				$job->note( self::kept_note( $translator->kept() ) );
+			}
+		}
+
 		$made = self::translation( $post, $target );
 		return array(
-			'site'   => $target,
-			'post'   => (int) $draft,
-			'title'  => null === $made ? $post->post_title : $made['title'],
-			'edit'   => null === $made ? '' : $made['edit'],
-			'images' => $job->media->report(),
-			'terms'  => $job->report['terms'],
-			'notes'  => $job->report['notes'],
+			'site'       => $target,
+			'post'       => (int) $draft,
+			'title'      => null === $made ? $post->post_title : $made['title'],
+			'edit'       => null === $made ? '' : $made['edit'],
+			'images'     => $job->media->report(),
+			'terms'      => $job->report['terms'],
+			'notes'      => $job->report['notes'],
+			'translated' => null !== $translator,
+		);
+	}
+
+	/**
+	 * Says that some texts were not translated.
+	 *
+	 * @param int $kept How many (Translator::kept()).
+	 * @return string
+	 */
+	private static function kept_note( int $kept ): string {
+		return sprintf(
+			/* translators: %d: number of texts. */
+			_n( '%d text stayed in the source language: its translation did not keep the links or formatting.', '%d texts stayed in the source language: their translations did not keep the links or formatting.', $kept, 'windrose-sabir' ),
+			$kept
 		);
 	}
 
@@ -347,7 +451,7 @@ final class Copier {
 	 * The other sites of the current site's group, for the editor and the post lists.
 	 *
 	 * @param WP_Post|null $post Post (null for the site list only).
-	 * @return list<array{id: int, name: string, locale: string, language: string, translation: array{id: int, title: string, status: string, edit: string, view: string}|null, can: bool, reason: string, media: array{network: int, share: int, copy: int, keep: int}, mediaCopy: array{network: int, share: int, copy: int, keep: int}}>
+	 * @return list<array{id: int, name: string, locale: string, language: string, tag: string, translation: array{id: int, title: string, status: string, edit: string, view: string}|null, can: bool, reason: string, media: array{network: int, share: int, copy: int, keep: int}, mediaCopy: array{network: int, share: int, copy: int, keep: int}}>
 	 */
 	public static function targets( ?WP_Post $post ): array {
 		$current = get_current_blog_id();
@@ -364,6 +468,7 @@ final class Copier {
 				'name'        => Groups::site_label( $site ),
 				'locale'      => $locale,
 				'language'    => Language_Item::name( $locale, $locales ),
+				'tag'         => Logbook::bcp47( $locale ),
 				'translation' => null,
 				'can'         => false,
 				'reason'      => '',
