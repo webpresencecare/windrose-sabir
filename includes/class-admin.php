@@ -139,8 +139,8 @@ final class Admin {
 			'window.windroseSabirNetwork = ' . wp_json_encode(
 				array(
 					'screen'   => self::$hooks[ $hook_suffix ],
-					'rest'     => '/' . Rest::NAMESPACE . '/groups',
-					'root'     => '/' . Rest::NAMESPACE,
+					'rest'     => '/' . Rest::REST_NAMESPACE . '/groups',
+					'root'     => '/' . Rest::REST_NAMESPACE,
 					'urls'     => array(
 						'groups' => self::url(),
 						'links'  => self::url( self::LINKS ),

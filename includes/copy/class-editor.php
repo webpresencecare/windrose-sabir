@@ -58,7 +58,7 @@ final class Editor {
 	 */
 	public static function register_routes(): void {
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/copy/(?P<post>\d+)',
 			array(
 				array(
@@ -96,7 +96,7 @@ final class Editor {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/copy/(?P<post>\d+)/texts',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -232,7 +232,7 @@ final class Editor {
 		$ver   = is_array( $asset ) && is_string( $asset['version'] ?? null ) ? $asset['version'] : WINDROSE_SABIR_VERSION;
 		wp_enqueue_script( self::HANDLE, plugins_url( 'build/editor.js', WINDROSE_SABIR_FILE ), $deps, $ver, array( 'in_footer' => true ) );
 		wp_set_script_translations( self::HANDLE, 'windrose-sabir', WINDROSE_SABIR_DIR . '/languages' );
-		wp_add_inline_script( self::HANDLE, 'window.windroseSabirEditor = ' . wp_json_encode( array( 'rest' => '/' . Rest::NAMESPACE . '/copy' ) ) . ';', 'before' );
+		wp_add_inline_script( self::HANDLE, 'window.windroseSabirEditor = ' . wp_json_encode( array( 'rest' => '/' . Rest::REST_NAMESPACE . '/copy' ) ) . ';', 'before' );
 		wp_enqueue_style( self::HANDLE, plugins_url( 'build/editor.css', WINDROSE_SABIR_FILE ), array( 'wp-components' ), $ver );
 	}
 }

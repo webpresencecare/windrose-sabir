@@ -46,7 +46,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Rest {
 
-	public const NAMESPACE = 'windrose-sabir/v1';
+	public const REST_NAMESPACE = 'windrose-sabir/v1';
 
 	/**
 	 * Hooks the routes.
@@ -79,7 +79,7 @@ final class Rest {
 			),
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/groups',
 			array(
 				array(
@@ -96,7 +96,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/groups/preview',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -116,7 +116,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/settings',
 			array(
 				array(
@@ -167,7 +167,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/links',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -176,7 +176,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/links/remove',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -215,7 +215,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/logbook',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -224,7 +224,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/groups/(?P<id>\d+)',
 			array(
 				array(

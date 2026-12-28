@@ -75,5 +75,10 @@ tests_add_filter(
 
 require $windrose_tests_dir . '/includes/bootstrap.php';
 
+// MSLS 3.2.0's REST class has a constant named NAMESPACE, which PHP 8.6 reports as deprecated when it reads the file.
+// Read here, before the tests: the notice is printed, but does not fail the first Sabir test that uses the REST API.
+// Remove when MSLS has renamed the constant.
+class_exists( \lloc\Msls\RestApi\RestApi::class );
+
 require_once __DIR__ . '/includes/class-sabir-testcase.php';
 require_once __DIR__ . '/includes/class-sabir-fake-service.php';
